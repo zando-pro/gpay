@@ -8,6 +8,7 @@ import { Screen } from "@/components/layout/Screen";
 import { BankLogo } from "@/components/common/BankLogo";
 import { CountUp } from "@/components/common/CountUp";
 import { PinPad } from "@/components/pay/PinPad";
+import { useBiometricCheck } from "@/components/pay/useBiometricCheck";
 import { ProcessingScreen } from "@/components/pay/ProcessingScreen";
 import { Button } from "@/components/ui/button";
 import { defaultPinHint, useAppStore } from "@/store/useAppStore";
@@ -26,7 +27,11 @@ function MoreButton() {
   );
 }
 
-type Stage = { kind: "list" } | { kind: "pin"; id: string } | { kind: "loading"; id: string } | { kind: "reveal"; id: string; at: string };
+type Stage =
+  | { kind: "list" }
+  | { kind: "pin"; id: string }
+  | { kind: "loading"; id: string }
+  | { kind: "reveal"; id: string; at: string };
 
 export default function BalancePage() {
   const t = useT();
@@ -35,18 +40,38 @@ export default function BalancePage() {
   const [stage, setStage] = useState<Stage>({ kind: "list" });
   const [error, setError] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
+  // The phone's fingerprint prompt, used instead of the UPI PIN when the device has one.
+  const bio = useBiometricCheck();
 
   const active = stage.kind !== "list" ? accounts.find((a) => a.id === stage.id) : undefined;
+
+  const showBalance = async (id: string) => {
+    setError(null);
+    setStage({ kind: "loading", id });
+    await sleep(1200);
+    vibrate(40);
+    setStage({ kind: "reveal", id, at: new Date().toISOString() });
+  };
+
+  const openPin = (id: string, pinError: string | null = null) => {
+    setError(pinError);
+    setStage({ kind: "pin", id });
+  };
+
+  /** Tap on a bank: phone fingerprint prompt straight away (cancelled = stay on the list). */
+  const openAccount = async (id: string, locked: boolean) => {
+    if (locked) return openPin(id, "UPI PIN is locked. Reset it from Settings → Forgot UPI PIN.");
+    if (!bio.available) return openPin(id);
+    const res = await bio.run();
+    if (res === "ok") await showBalance(id);
+    else if (res === "unavailable") openPin(id);
+  };
 
   const submit = async (pin: string) => {
     if (!active) return;
     const res = verifyPin(active.id, pin);
     if (res.ok) {
-      setError(null);
-      setStage({ kind: "loading", id: active.id });
-      await sleep(1200);
-      vibrate(40);
-      setStage({ kind: "reveal", id: active.id, at: new Date().toISOString() });
+      await showBalance(active.id);
     } else if (res.reason === "wrong") {
       setError(`Incorrect UPI PIN. ${res.attemptsLeft} attempt${res.attemptsLeft === 1 ? "" : "s"} left.`);
       setResetKey((k) => k + 1);
@@ -94,10 +119,7 @@ export default function BalancePage() {
               <li key={a.id}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setError(a.locked ? "UPI PIN is locked. Reset it from Settings → Forgot UPI PIN." : null);
-                    setStage({ kind: "pin", id: a.id });
-                  }}
+                  onClick={() => void openAccount(a.id, a.locked)}
                   className="flex min-h-[67px] w-full items-center gap-4 px-5 text-left hover:bg-muted"
                 >
                   <BankLogo bankId={a.bankId} size={50} width={80} logoScale={0.98} className="rounded-[3px]" />
@@ -128,6 +150,7 @@ export default function BalancePage() {
           resetKey={resetKey}
           onSubmit={submit}
           onCancel={() => setStage({ kind: "list" })}
+          showClose={false}
         />
       )}
       {stage.kind === "loading" && <ProcessingScreen label="Fetching balance" />}

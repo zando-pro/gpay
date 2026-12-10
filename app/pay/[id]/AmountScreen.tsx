@@ -128,9 +128,15 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
         </p>
         <p className="mt-2 text-[11px] tracking-wide text-muted-foreground">{contact.phone ? formatPhone(contact.phone) : contact.upiId}</p>
 
-        <label htmlFor="amount" className="mt-4 flex cursor-text items-center justify-center" onClick={() => inputRef.current?.focus()}>
+        <label
+          htmlFor="amount"
+          className="mt-4 flex cursor-text items-center justify-center"
+          onClick={() => inputRef.current?.focus()}
+          // Big amount; long amounts (e.g. 1,00,000) step down so they still fit on a phone.
+          style={{ fontSize: display.length > 6 ? 56 : 72 }}
+        >
           <span className="sr-only">Amount in rupees</span>
-          <span className={cn("mr-1.5 text-[34px] font-normal", amount ? "text-foreground" : "text-muted-foreground")}>₹</span>
+          <span className={cn("mr-1.5 text-[0.6em] font-normal", amount ? "text-foreground" : "text-muted-foreground")}>₹</span>
           <input
             ref={inputRef}
             id="amount"
@@ -142,19 +148,19 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
             onChange={(e) => setAmount(sanitizeAmountInput(e.target.value.replace(/,/g, "")))}
             placeholder="0"
             style={{ width: `${Math.max(1, display.length || 1) * 0.6 + 0.2}em` }}
-            className="min-w-[0.8em] bg-transparent text-[56px] font-normal leading-none outline-none placeholder:text-muted-foreground"
+            className="min-w-[0.8em] bg-transparent text-[1em] font-normal leading-none outline-none placeholder:text-muted-foreground"
           />
         </label>
         {lockAmount && <p className="mt-1 text-[12px] text-muted-foreground">Amount set by the {requestId ? "request" : "QR code"}</p>}
 
-        <div className="mt-3 inline-flex h-6 items-center rounded bg-[#e9eef6] px-3 dark:bg-[#1D1D1D]">
+        <div className="mt-4 inline-flex h-9 items-center rounded-lg bg-[#e9eef6] px-4 dark:bg-[#1D1D1D]">
           <input
             value={note}
             onChange={(e) => setNote(e.target.value.slice(0, 50))}
             placeholder={t("addNote")}
             aria-label={t("addNote")}
             style={{ width: `${Math.max(t("addNote").length + 1, note.length + 1)}ch` }}
-            className="max-w-[240px] bg-transparent text-center text-[11px] outline-none placeholder:text-foreground"
+            className="max-w-[260px] bg-transparent text-center text-[15px] outline-none placeholder:text-foreground"
           />
         </div>
 
@@ -184,7 +190,7 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
           <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pb-5 pt-6 dark:bg-[#2b2c2e] safe-bottom" role="dialog" aria-label="Choose account to pay with">
             <p className="text-[17px]">Choose account to pay with</p>
             <button type="button" onClick={() => setPicker(true)} className="mt-5 flex w-full items-center gap-4 text-left">
-              <BankLogo bankId={account.bankId} size={44} className="h-[44px] w-[60px] rounded" />
+              <BankLogo bankId={account.bankId} size={40} width={60} logoScale={0.9} className="rounded-[3px]" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[17px] font-medium tracking-wider">
                   {bank.name} ••••{account.accountNumber.slice(-4)}

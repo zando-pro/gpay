@@ -15,7 +15,7 @@ function AccountRow({ a, selected, onSelect }: { a: BankAccount; selected: boole
   return (
     <li>
       <button type="button" onClick={onSelect} role="radio" aria-checked={selected} className="flex min-h-[64px] w-full items-center gap-4 px-[22px] text-left hover:bg-muted">
-        <BankLogo bankId={a.bankId} size={44} className="h-[44px] w-[60px] rounded" />
+        <BankLogo bankId={a.bankId} size={40} width={60} logoScale={0.9} className="rounded-[3px]" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[17px] font-medium tracking-wider">
             {bank.name} ••••{a.accountNumber.slice(-4)}

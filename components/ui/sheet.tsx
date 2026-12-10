@@ -21,10 +21,12 @@ interface BottomSheetProps {
   description?: string;
   children: React.ReactNode;
   className?: string;
+  /** Plain sheet: no drag handle or close button, regular-weight title (e.g. "Select bank account"). */
+  bare?: boolean;
 }
 
 /** Material-style modal bottom sheet. */
-export function BottomSheet({ open, onOpenChange, title, description, children, className }: BottomSheetProps) {
+export function BottomSheet({ open, onOpenChange, title, description, children, className, bare }: BottomSheetProps) {
   const container = useFrameContainer();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -36,20 +38,22 @@ export function BottomSheet({ open, onOpenChange, title, description, children, 
             className
           )}
         >
-          <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-muted-foreground/30" aria-hidden />
-          <div className="mb-3 flex items-start justify-between gap-3">
+          {!bare && <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-muted-foreground/30" aria-hidden />}
+          <div className={cn("flex items-start justify-between gap-3", bare ? "mb-2 pt-5" : "mb-3")}>
             <div>
-              <Dialog.Title className="text-lg font-semibold">{title}</Dialog.Title>
+              <Dialog.Title className={bare ? "text-[17px] font-normal" : "text-lg font-semibold"}>{title}</Dialog.Title>
               {description ? (
                 <Dialog.Description className="mt-0.5 text-sm text-muted-foreground">{description}</Dialog.Description>
               ) : (
                 <Dialog.Description className="sr-only">{title}</Dialog.Description>
               )}
             </div>
-            <Dialog.Close className="tap -mr-2 -mt-1 inline-flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
-              <X className="h-5 w-5" />
-              <span className="sr-only">Close</span>
-            </Dialog.Close>
+            {!bare && (
+              <Dialog.Close className="tap -mr-2 -mt-1 inline-flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+                <X className="h-5 w-5" />
+                <span className="sr-only">Close</span>
+              </Dialog.Close>
+            )}
           </div>
           {children}
         </Dialog.Content>

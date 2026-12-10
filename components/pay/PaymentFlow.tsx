@@ -1,20 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ScratchCard, Transaction } from "@/types";
 import { defaultPinHint, useAppStore, type PaymentIntent } from "@/store/useAppStore";
 import { getBank } from "@/data/banks";
 import { formatINR, maskAccount } from "@/lib/format";
 import { playErrorTone, playSuccessChime, vibrate } from "@/lib/sound";
 import { PinPad } from "./PinPad";
+import { useBiometricCheck } from "./useBiometricCheck";
 import { ProcessingScreen } from "./ProcessingScreen";
 import { ResultScreen } from "./ResultScreen";
 
-type Step = "pin" | "processing" | "result";
+type Step = "auth" | "processing" | "result";
 
 interface PaymentFlowProps {
   intent: PaymentIntent;
-  /** User backed out of the PIN screen. */
+  /** User backed out of the fingerprint / PIN screen. */
   onCancel: () => void;
   /** User tapped Done on the result screen. */
   onFinished: (txn: Transaction) => void;
@@ -23,17 +24,55 @@ interface PaymentFlowProps {
 
 export const PROCESSING_MS = 1500;
 
-/** UPI PIN → processing (1.5s) → success / failure, shared by every payment in the app. */
+/** Fingerprint (or UPI PIN) → processing (1.5s) → success / failure, shared by every payment in the app. */
 export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: PaymentFlowProps) {
   const account = useAppStore((s) => s.accounts.find((a) => a.id === intent.accountId));
   const verifyPin = useAppStore((s) => s.verifyPin);
   const pay = useAppStore((s) => s.pay);
   const recordFailedPayment = useAppStore((s) => s.recordFailedPayment);
 
-  const [step, setStep] = useState<Step>("pin");
+  const [step, setStep] = useState<Step>("auth");
   const [error, setError] = useState<string | null>(account?.locked ? "Your UPI PIN is locked. Reset it from Profile → Forgot UPI PIN." : null);
   const [resetKey, setResetKey] = useState(0);
   const [result, setResult] = useState<{ txn: Transaction; cardEarned?: ScratchCard } | null>(null);
+
+  // The phone's fingerprint prompt; the UPI PIN pad only when there is no sensor or the PIN is locked.
+  const bio = useBiometricCheck();
+  const useFingerprint = !!account && !account.locked && bio.available === true;
+  const prompted = useRef(false);
+
+  const proceed = () => {
+    setError(null);
+    setStep("processing");
+    window.setTimeout(() => {
+      const res = pay(intent);
+      setResult(res);
+      setStep("result");
+      if (res.txn.status === "success") {
+        playSuccessChime();
+        vibrate([60, 40, 90]);
+      } else {
+        playErrorTone();
+        vibrate(250);
+      }
+    }, PROCESSING_MS);
+  };
+
+  // Fingerprint OK -> pay; cancelled or not recognised -> back to the amount screen, nothing sent.
+  // No sensor -> `available` turns false and the PIN pad shows instead.
+  const runFingerprint = async () => {
+    const res = await bio.run();
+    if (res === "ok") proceed();
+    else if (res === "cancelled") onCancel();
+  };
+
+  // Show the phone's prompt as soon as Pay is tapped.
+  useEffect(() => {
+    if (step === "auth" && useFingerprint && !prompted.current) {
+      prompted.current = true;
+      void runFingerprint();
+    }
+  });
 
   if (!account) return null;
   const bank = getBank(account.bankId);
@@ -41,20 +80,7 @@ export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: Paym
   const submit = (pin: string) => {
     const check = verifyPin(account.id, pin);
     if (check.ok) {
-      setError(null);
-      setStep("processing");
-      window.setTimeout(() => {
-        const res = pay(intent);
-        setResult(res);
-        setStep("result");
-        if (res.txn.status === "success") {
-          playSuccessChime();
-          vibrate([60, 40, 90]);
-        } else {
-          playErrorTone();
-          vibrate(250);
-        }
-      }, PROCESSING_MS);
+      proceed();
       return;
     }
     vibrate(120);
@@ -89,12 +115,23 @@ export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: Paym
                 setResult(null);
                 setError(null);
                 setResetKey((k) => k + 1);
-                setStep("pin");
+                prompted.current = false;
+                setStep("auth");
               }
         }
       />
     );
   }
+
+  const lines = [
+    { label: "To", value: intent.payee.name },
+    { label: "Sending", value: formatINR(intent.amount) },
+  ];
+
+  // The phone's own fingerprint dialog is on screen; nothing of ours to draw.
+  if (useFingerprint) return null;
+  // Still checking whether the device has a fingerprint sensor (a few milliseconds).
+  if (!account.locked && bio.available === null) return null;
 
   return (
     <PinPad
@@ -103,10 +140,7 @@ export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: Paym
       maskedAccount={maskAccount(account.accountNumber)}
       title={`Enter ${account.pinLength}-digit UPI PIN`}
       pinLength={account.pinLength}
-      lines={[
-        { label: "To", value: intent.payee.name },
-        { label: "Sending", value: formatINR(intent.amount) },
-      ]}
+      lines={lines}
       error={error}
       hint={defaultPinHint(account)}
       resetKey={resetKey}

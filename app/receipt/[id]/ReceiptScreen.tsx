@@ -154,7 +154,7 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
             >
               {bank && account ? (
                 <>
-                  <BankLogo bankId={account.bankId} size={36} className="h-[30px] w-11 rounded" />
+                  <BankLogo bankId={account.bankId} size={30} width={44} logoScale={0.9} className="rounded-[3px]" />
                   <span className="flex-1 text-[17px] tracking-wider">
                     {bank.name} ••••{account.accountNumber.slice(-4)}
                   </span>

@@ -23,6 +23,8 @@ export interface PinPadProps {
   footerNote?: string;
   /** Small helper line under the PIN dots, e.g. the demo PIN. */
   hint?: string;
+  /** Show the X (cancel) button in the header. Escape still cancels when hidden. */
+  showClose?: boolean;
 }
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
@@ -40,6 +42,7 @@ export function PinPad({
   onSubmit,
   onCancel,
   hint,
+  showClose = true,
   footerNote ="UPI PIN will keep your account secure from unauthorised access. Do not share this PIN with anyone.",
 }: PinPadProps) {
   const [pin, setPin] = useState("");
@@ -79,15 +82,17 @@ export function PinPad({
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-background" role="dialog" aria-modal="true" aria-label={title}>
       {/* Bank header */}
-      <div className="flex items-center gap-2 border-b bg-card px-2 py-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="tap inline-flex items-center justify-center rounded-full hover:bg-muted"
-          aria-label="Cancel"
-        >
-          <X className="h-6 w-6" />
-        </button>
+      <div className={cn("flex items-center gap-2 border-b bg-card py-2", showClose ? "px-2" : "px-4")}>
+        {showClose && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="tap inline-flex items-center justify-center rounded-full hover:bg-muted"
+            aria-label="Cancel"
+          >
+            <X className="h-6 w-6" />
+          </button>
+        )}
         <BankLogo bankId={bankId} size={32} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{bankName}</p>

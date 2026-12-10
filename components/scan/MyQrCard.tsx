@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { toBlob, toPng } from "html-to-image";
 import Link from "next/link";
@@ -8,7 +8,7 @@ import { ArrowLeft, ChevronRight, Copy, Download, MoreVertical, ScanLine, Share2
 import { useGoBack } from "@/components/layout/Screen";
 import { toast } from "sonner";
 import { Avatar } from "@/components/common/Avatar";
-import { BankLogo } from "@/components/common/BankLogo";
+import { AccountPicker, BankTile } from "@/components/pay/AccountPicker";
 import { LOGO_DATA_URI } from "@/components/brand/Logo";
 import { useAppStore, usePrimaryAccount } from "@/store/useAppStore";
 import { getBank } from "@/data/banks";
@@ -17,6 +17,8 @@ import { buildUpiUri } from "@/lib/upi";
 export function MyQrCard() {
   const user = useAppStore((s) => s.user);
   const primary = usePrimaryAccount();
+  const setPrimary = useAppStore((s) => s.setPrimary);
+  const [picker, setPicker] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const goBack = useGoBack("/profile");
 
@@ -106,11 +108,16 @@ export function MyQrCard() {
         </div>
         <p className="mt-3 text-[13px]">Scan to pay with any UPI app</p>
         {primary && (
-          <Link href="/profile/banks" className="mt-5 inline-flex items-center gap-2.5 text-[15px]">
-            <BankLogo bankId={primary.bankId} size={28} className="rounded" />
+          <button
+            type="button"
+            onClick={() => setPicker(true)}
+            className="mt-5 inline-flex items-center gap-2.5 text-[15px]"
+            aria-label={`Receiving in ${getBank(primary.bankId).name} ${primary.accountNumber.slice(-4)}. Change bank account`}
+          >
+            <BankTile bankId={primary.bankId} />
             {getBank(primary.bankId).name} {primary.accountNumber.slice(-4)}
             <ChevronRight className="h-4 w-4" />
-          </Link>
+          </button>
         )}
         <button type="button" onClick={copy} className="mt-4 flex w-full items-center justify-center gap-1.5 text-[15px]" aria-label="Copy UPI ID">
           UPI ID: {user.upiId}
@@ -120,9 +127,9 @@ export function MyQrCard() {
 
       <p className="mt-4 text-center text-[15px] text-muted-foreground">
         Want to receive in another account?{" "}
-        <Link href="/profile/banks" className="text-primary underline underline-offset-2">
+        <button type="button" onClick={() => setPicker(true)} className="text-primary underline underline-offset-2">
           Switch
-        </Link>
+        </button>
       </p>
 
       <div className="mt-auto flex justify-center gap-2.5 pb-6 pt-10">
@@ -134,6 +141,20 @@ export function MyQrCard() {
         </button>
       </div>
       </div>
+      {picker && primary && (
+        <AccountPicker
+          value={primary.id}
+          onChange={(id) => {
+            if (id !== primary.id) {
+              setPrimary(id);
+              const acc = useAppStore.getState().accounts.find((a) => a.id === id);
+              if (acc) toast.success(`Money you receive will go to ${getBank(acc.bankId).name} ${acc.accountNumber.slice(-4)}`);
+            }
+          }}
+          forceOpen
+          onClose={() => setPicker(false)}
+        />
+      )}
     </div>
   );
 }
