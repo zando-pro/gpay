@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand: primary #1A73E8, success #1E8E3E */
+    --background: 0 0% 100%;
+    --foreground: 220 9% 13%;
+    --surface: 216 33% 97%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 9% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 9% 13%;
+    --primary: 214 82% 51%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 214 100% 96%;
+    --success: 137 65% 34%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 137 50% 94%;
+    --warning: 36 100% 40%;
+    --warning-soft: 45 100% 94%;
+    --secondary: 216 25% 95%;
+    --secondary-foreground: 220 9% 20%;
+    --muted: 216 20% 95%;
+    --muted-foreground: 218 6% 40%;
+    --accent: 214 100% 96%;
+    --accent-foreground: 214 82% 40%;
+    --destructive: 4 71% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 4 85% 96%;
+    --border: 216 16% 89%;
+    --input: 216 16% 82%;
+    --ring: 214 82% 51%;
+    --radius: 1rem;
+    --tile: 217 92% 91%;
+    --tile-foreground: 216 85% 28%;
+    --nav: 220 33% 96%;
+    --pill: 203 100% 88%;
+    --pill-foreground: 210 100% 15%;
+    --hero: 214 100% 96%;
+    --scene-sky-top: #9fdcf5;
+    --scene-sky-bottom: #e3f5fd;
+    --scene-hill-1: #b9dfc4;
+    --scene-hill-2: #8ccaa2;
+    --scene-hill-3: #5aa97a;
+    --scene-orb: #fdd663;
+    --scene-cloud: #ffffff;
+    --scene-star: 0;
+    --scene-bar: #34a853;
+    --scene-building: #a8c3f0;
+    --scene-hill-warm: #d9cf8a;
+    --scene-warm-top: #fbe3a0;
+    --scene-warm-bottom: #fff9e6;
+  }
+
+  .dark {
+    /* Dark palette matched to the reference UI kit */
+    --background: 0 0% 7.5%;
+    --foreground: 0 0% 89%;
+    --surface: 228 7% 14%;
+    --card: 228 7% 14%;
+    --card-foreground: 0 0% 89%;
+    --popover: 0 0% 17%;
+    --popover-foreground: 0 0% 89%;
+    --primary: 217 86% 81%;
+    --primary-foreground: 218 90% 23%;
+    --primary-soft: 217 60% 22%;
+    --success: 138 56% 63%;
+    --success-foreground: 140 40% 10%;
+    --success-soft: 139 69% 19%;
+    --warning: 40 89% 62%;
+    --warning-soft: 40 45% 15%;
+    --secondary: 0 0% 19%;
+    --secondary-foreground: 0 0% 89%;
+    --muted: 0 0% 19%;
+    --muted-foreground: 150 2% 78%;
+    --accent: 217 60% 22%;
+    --accent-foreground: 217 86% 85%;
+    --destructive: 6 95% 80%;
+    --destructive-foreground: 0 0% 10%;
+    --destructive-soft: 4 30% 18%;
+    --border: 0 0% 27%;
+    --input: 150 1% 56%;
+    --ring: 217 86% 81%;
+    --tile: 217 92% 33%;
+    --tile-foreground: 217 92% 91%;
+    --nav: 220 5% 12%;
+    --pill: 203 100% 23%;
+    --pill-foreground: 203 100% 88%;
+    --hero: 0 0% 0%;
+    --scene-sky-top: #050b1d;
+    --scene-sky-bottom: #14234a;
+    --scene-hill-1: #1c3a2c;
+    --scene-hill-2: #24513a;
+    --scene-hill-3: #2f6c49;
+    --scene-orb: #f1e2a4;
+    --scene-cloud: #1f2b47;
+    --scene-star: 0.9;
+    --scene-bar: #3c9a5c;
+    --scene-building: #2b448f;
+    --scene-hill-warm: #3d6b55;
+    --scene-warm-top: #050b1d;
+    --scene-warm-bottom: #14234a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-neutral-200 text-foreground antialiased dark:bg-neutral-950;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    /* Native-app feel: no text selection or long-press callout outside fields. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  a,
+  button,
+  [role="button"],
+  label {
+    touch-action: manipulation;
+  }
+  /* Material "pressed" state layer on anything tappable. */
+  a:active:not([aria-disabled="true"]),
+  button:active:not(:disabled) {
+    background-image: linear-gradient(hsl(var(--foreground) / 0.1), hsl(var(--foreground) / 0.1));
+  }
+  img,
+  svg {
+    -webkit-user-drag: none;
+  }
+  /* Visible focus for keyboard users. Text inputs style their own focus (container ring or border). */
+  :focus-visible:not(input):not(textarea) {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .tap {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}
+
+/* html5-qrcode renders its own <video>; make it fill the viewfinder. */
+.qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+.qr-reader img[alt="Info icon"],
+.qr-reader #qr-shaded-region {
+  display: none !important;
+}
