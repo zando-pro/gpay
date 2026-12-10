@@ -114,7 +114,7 @@
     height: 100%;
   }
   body {
-    @apply bg-neutral-200 text-foreground antialiased dark:bg-neutral-950;
+    @apply bg-background text-foreground antialiased;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
     /* Native-app feel: no text selection or long-press callout outside fields. */

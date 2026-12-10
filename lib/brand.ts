@@ -6,15 +6,16 @@ export const BRAND = {
   name: "Z and O Pay",
   shortName: "Z&O Pay",
   description: "Simple, secure UPI payments.",
-  /** UPI handle used for the user's own UPI ID, e.g. sendhilkumar@zoaxis */
-  upiHandle: "zoaxis",
+  /** UPI handle used for the user's own UPI ID, e.g. sendhilkumar@okaxis */
+  upiHandle: "okaxis",
   /** Prefix used for in-app transaction IDs */
   txnPrefix: "ZOP",
   rewardsName: "Z and O Pay Rewards",
   demoLabel: "Demo – no real money",
   primaryColor: "#1A73E8",
   successColor: "#1E8E3E",
-  backgroundColor: "#FFFFFF",
+  /** App background (dark theme is the default): installed-app splash and status bar. */
+  backgroundColor: "#131313",
 } as const;
 
 /**

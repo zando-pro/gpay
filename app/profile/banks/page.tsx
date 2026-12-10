@@ -82,7 +82,7 @@ export default function BanksPage() {
               </div>
               <div className="mt-3 flex gap-2">
                 <Button asChild variant="outline" size="sm" className="flex-1">
-                  <Link href="/balance">
+                  <Link href={`/balance?account=${a.id}`}>
                     <Wallet className="h-4 w-4" /> Balance
                   </Link>
                 </Button>

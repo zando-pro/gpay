@@ -11,6 +11,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Real desktops only (wide screen + mouse): phones, foldables and tablets stay full screen.
+        desk: { raw: "(min-width: 1024px) and (hover: hover) and (pointer: fine)" },
+      },
       fontFamily: {
         sans: ["\"Google Sans\"", "var(--font-roboto)", "Roboto", "system-ui", "sans-serif"],
       },

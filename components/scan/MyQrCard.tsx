@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { toBlob, toPng } from "html-to-image";
 import Link from "next/link";
-import { ArrowLeft, ChevronRight, Copy, Download, MoreVertical, ScanLine, Share2 } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download, MoreVertical, ScanLine, Share2 } from "lucide-react";
 import { useGoBack } from "@/components/layout/Screen";
 import { toast } from "sonner";
 import { Avatar } from "@/components/common/Avatar";
@@ -94,7 +94,7 @@ export function MyQrCard() {
       <div ref={cardRef} className="mx-[22px] rounded-2xl bg-card px-5 pb-6 pt-5 text-center text-card-foreground">
         <div className="flex items-center justify-center gap-2.5">
           <Avatar name={user.name} color={user.color} size={32} />
-          <p className="text-[24px]">{user.name}</p>
+          <p className="text-[24px] uppercase">{user.name}</p>
         </div>
         <div className="mx-auto mt-4 w-fit rounded-lg bg-white p-2">
           <QRCodeCanvas
@@ -121,7 +121,6 @@ export function MyQrCard() {
         )}
         <button type="button" onClick={copy} className="mt-4 flex w-full items-center justify-center gap-1.5 text-[15px]" aria-label="Copy UPI ID">
           UPI ID: {user.upiId}
-          <Copy className="h-3.5 w-3.5" />
         </button>
       </div>
 

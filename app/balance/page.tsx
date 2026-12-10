@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Lock, MoreVertical, Plus, RefreshCw } from "lucide-react";
 import { Screen } from "@/components/layout/Screen";
@@ -66,6 +66,19 @@ export default function BalancePage() {
     if (res === "ok") await showBalance(id);
     else if (res === "unavailable") openPin(id);
   };
+
+  // Opened from a bank account elsewhere (/balance?account=<id>): check that account straight away.
+  const deepLinked = useRef(false);
+  useEffect(() => {
+    if (deepLinked.current || bio.available === null) return;
+    const id = new URLSearchParams(window.location.search).get("account");
+    const acc = id ? accounts.find((a) => a.id === id) : undefined;
+    if (id && !acc) return; // accounts may still be loading from storage
+    deepLinked.current = true;
+    if (!acc) return;
+    window.history.replaceState(null, "", "/balance");
+    void openAccount(acc.id, acc.locked);
+  });
 
   const submit = async (pin: string) => {
     if (!active) return;

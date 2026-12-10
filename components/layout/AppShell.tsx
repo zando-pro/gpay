@@ -18,7 +18,7 @@ function Splash() {
 }
 
 /**
- * Phone-like frame (max 430px, centred on desktop) and store hydration gate.
+ * Full screen on every phone and tablet; a phone-like frame (430px, centred) only on desktop. Also the store hydration gate.
  * There is no setup flow: on first open a ready-made profile with a linked
  * bank account is created, so the app opens straight on the home screen.
  * `transform` on the frame makes `position: fixed` children (sheets, payment
@@ -36,10 +36,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [hydrated, onboarded, setupDefaultProfile]);
 
   return (
-    <div className="flex min-h-[100dvh] justify-center md:items-center md:py-4">
+    <div className="flex min-h-[100dvh] justify-center bg-background desk:items-center desk:bg-neutral-200 desk:py-4 dark:desk:bg-neutral-950">
       <div
         id="app-frame"
-        className="relative h-[100dvh] w-full max-w-[430px] overflow-hidden bg-background [transform:translateZ(0)] md:h-[min(900px,calc(100dvh-2rem))] md:rounded-[36px] md:border-[6px] md:border-neutral-800 md:shadow-2xl dark:md:border-neutral-700"
+        className="relative h-[100dvh] w-full overflow-hidden bg-background [transform:translateZ(0)] desk:h-[min(900px,calc(100dvh-2rem))] desk:max-w-[430px] desk:rounded-[36px] desk:border-[6px] desk:border-neutral-800 desk:shadow-2xl dark:desk:border-neutral-700"
       >
         <ThemeSync />
         {blocked ? <Splash /> : children}

@@ -69,7 +69,7 @@ export default function MoneyPage() {
             const bank = getBank(a.bankId);
             return (
               <li key={a.id}>
-                <Link href="/balance" className="flex min-h-[62px] items-center gap-3.5 px-[22px] py-2 hover:bg-muted">
+                <Link href={`/balance?account=${a.id}`} className="flex min-h-[62px] items-center gap-3.5 px-[22px] py-2 hover:bg-muted">
                   <BankLogo bankId={a.bankId} size={36} className="rounded-full" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[17px]">

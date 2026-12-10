@@ -16,7 +16,7 @@ It follows the screen structure and interaction patterns of popular Indian UPI a
 | Home | Avatar, search, notifications, *Pay anyone* grid, pending requests, People & Businesses rows, Bills & recharges, offers carousel, *Manage your money*, floating **Scan any QR** pill, pull-to-refresh, skeleton loaders |
 | Scan & My QR | Live camera scanner for `upi://pay?pa=…&pn=…&am=…` URIs, gallery upload, flashlight toggle (if supported), "Try sample QR", tab toggle to **My QR** with share + download |
 | Pay flow | Contact chat with sent/received bubbles and date separators → amount screen (note, bank-account chip) → UPI PIN pad → 1.5s processing → animated success with 12-digit UPI transaction ID, sound and vibration |
-| Failures | Wrong PIN (3 attempts, then locked until reset), insufficient balance, declined (amount over ₹1,00,000, or pay `decline@zoaxis`) |
+| Failures | Wrong PIN (3 attempts, then locked until reset), insufficient balance, declined (amount over ₹1,00,000, or pay `decline@okaxis`) |
 | Requests | Request money from a contact (the contact "responds" in about 9 seconds); incoming requests show **Pay / Decline** |
 | Balance | PIN-protected balance check with count-up animation |
 | History | Month groups, All / Sent / Received / Failed filters, search, receipt with status timeline and **Share receipt** (PNG via html-to-image) |
@@ -70,7 +70,7 @@ Regenerate icons after changing the logo: `npm run icons`.
 **Demo tips**
 - UPI PIN: **1234** (shown on the PIN pad until you change it in Profile → Change UPI PIN).
 - Adding a bank account: debit-card check accepts any 6 digits + any valid MM/YY.
-- See a declined payment: pay more than ₹1,00,000, or pay the UPI ID `decline@zoaxis`.
+- See a declined payment: pay more than ₹1,00,000, or pay the UPI ID `decline@okaxis`.
 - See insufficient balance: pay more than your balance.
 - Lock the PIN: enter a wrong UPI PIN 3 times, then use Profile → Forgot UPI PIN.
 - Camera scanning requires HTTPS (or `localhost`). On a desktop without a camera, use **Try sample QR** or upload a QR image.

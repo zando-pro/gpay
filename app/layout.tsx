@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: BRAND.shortName,
-    statusBarStyle: "default",
+    statusBarStyle: "black",
   },
   formatDetection: { telephone: false },
 };

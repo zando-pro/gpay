@@ -161,7 +161,7 @@ export default function ProfilePage() {
           <button type="button" onClick={shareApp} className="flex h-[58px] items-center gap-3 rounded-full bg-[#d7f0f3] px-4 text-left text-[#005a63] dark:bg-[#1d3a3d] dark:text-[#9fe0ea]">
             <UsersRound className="h-5 w-5 shrink-0" />
             <span className="leading-tight">
-              <span className="block text-[17px] font-medium">get ₹200</span>
+              <span className="block text-[17px] font-medium">Get ₹200</span>
               <span className="block text-[12px] opacity-90">Invite friends</span>
             </span>
           </button>
