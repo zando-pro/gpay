@@ -9,7 +9,6 @@ import { Screen, useGoBack } from "@/components/layout/Screen";
 import { BankLogo } from "@/components/common/BankLogo";
 import { TxnIcon } from "@/components/history/TxnRow";
 import { EmptyState } from "@/components/common/EmptyState";
-import { UPIBadge } from "@/components/brand/UPIBadge";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/store/useAppStore";
 import { getBank } from "@/data/banks";
@@ -217,10 +216,6 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
             </dl>
           </div>
 
-          <p className="mx-auto mt-5 max-w-[300px] text-center text-[13px] leading-4">Payments may take up to 3 working days to be reflected in your account</p>
-          <div className="mt-3 flex justify-center">
-            <UPIBadge compact />
-          </div>
         </div>
       </main>
 
