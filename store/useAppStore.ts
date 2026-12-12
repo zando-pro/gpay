@@ -31,9 +31,15 @@ export const UPI_LIMIT = 100_000;
 export const MAX_PIN_ATTEMPTS = 3;
 export const STARTING_BALANCE = 1_00_00_000;
 
-/** ₹1 crore. Used for every linked bank. */
+/** ₹1 crore. Fallback balance for any linked bank without a fixed amount. */
 export function lakhBalance(): number {
   return STARTING_BALANCE;
+}
+
+/** Fixed starting balances for the default linked banks. */
+const DEFAULT_BALANCES: Record<string, number> = { hdfc: 5_98_632, hsbc: 53_67_302 };
+export function defaultBalanceFor(bankId: string): number {
+  return DEFAULT_BALANCES[bankId] ?? STARTING_BALANCE;
 }
 export const SCRATCH_CARD_MIN_AMOUNT = 100;
 
@@ -223,10 +229,10 @@ export const useAppStore = create<AppState>()(
         settings: DEFAULT_SETTINGS,
 
         completeOnboarding: ({ name, phone, bankId, pin, pinLength, accountNumber, extraBankIds = [] }) => {
-          const account = makeAccount(bankId, pin, pinLength, lakhBalance(), true, accountNumber);
+          const account = makeAccount(bankId, pin, pinLength, defaultBalanceFor(bankId), true, accountNumber);
           const extras = extraBankIds
             .filter((id) => id !== bankId)
-            .map((id) => makeAccount(id, pin, pinLength, lakhBalance(), false));
+            .map((id) => makeAccount(id, pin, pinLength, defaultBalanceFor(id), false));
           const seed = buildSeed(Date.now(), account.id, SEED_CONTACTS, SEED_MERCHANTS);
           const bank = getBank(bankId);
           const user: User = {
@@ -564,7 +570,7 @@ export const useAppStore = create<AppState>()(
     },
     {
       name: "zop-store",
-      version: 9,
+      version: 10,
       storage: createJSONStorage(() => localStorage),
       // v3/v4 changed the default profile and linked banks and switched to the dark kit look; start fresh, keep language/toggles.
       // v6 puts every linked bank at ₹30 lakh + thousands; v7 turns "Disable payments" on. v8 moves UPI handles from @zo* to @ok*. Everything else is kept.
@@ -585,10 +591,14 @@ export const useAppStore = create<AppState>()(
           };
         }
         if (version < 9) {
-          // Keep only HDFC + HSBC, each at ₹1 crore.
+          // Keep only HDFC + HSBC.
           const mk = (bankId: string, primary: boolean) =>
-            makeAccount(bankId, DEFAULT_PROFILE.pin, DEFAULT_PROFILE.pinLength, STARTING_BALANCE, primary);
+            makeAccount(bankId, DEFAULT_PROFILE.pin, DEFAULT_PROFILE.pinLength, defaultBalanceFor(bankId), primary);
           next = { ...next, accounts: [mk("hdfc", true), mk("hsbc", false)] };
+        }
+        if (version < 10) {
+          // Fixed balances: HDFC ₹5,98,632 · HSBC ₹53,67,302.
+          next = { ...next, accounts: (next.accounts ?? []).map((a) => ({ ...a, balance: defaultBalanceFor(a.bankId) })) };
         }
         return next as unknown as AppState;
       },
