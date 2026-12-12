@@ -29,7 +29,15 @@ import { bannerReceived, bannerInfo } from "@/lib/notify";
 
 export const UPI_LIMIT = 100_000;
 export const MAX_PIN_ATTEMPTS = 3;
-export const STARTING_BALANCE = 25_000;
+export const STARTING_BALANCE = 30_00_000;
+
+/** ₹30 lakh plus a random number of thousands, e.g. ₹30,47,382.65. Used for every linked bank. */
+export function lakhBalance(): number {
+  const thousands = (1 + Math.floor(Math.random() * 98)) * 1000;
+  const rest = Math.floor(Math.random() * 1000);
+  const paise = Math.floor(Math.random() * 100) / 100;
+  return Math.round((STARTING_BALANCE + thousands + rest + paise) * 100) / 100;
+}
 export const SCRATCH_CARD_MIN_AMOUNT = 100;
 
 export interface PaymentIntent {
@@ -75,7 +83,7 @@ interface DataState {
 
 interface Actions {
   completeOnboarding: (input: { name: string; phone: string; bankId: string; pin: string; pinLength: 4 | 6; accountNumber?: string; extraBankIds?: string[] }) => void;
-  /** Creates the ready-made demo profile so the app opens straight on Home. */
+  /** Creates the ready-made UPI profile so the app opens straight on Home. */
   setupDefaultProfile: () => void;
   signOut: () => void;
   updateSettings: (patch: Partial<Settings>) => void;
@@ -114,6 +122,7 @@ const DEFAULT_SETTINGS: Settings = {
   simulateIncoming: false,
   discoverable: true,
   personalisation: true,
+  paymentsDisabled: true,
 };
 
 /** Avatar colour for the account holder (Material blue). */
@@ -217,10 +226,10 @@ export const useAppStore = create<AppState>()(
         settings: DEFAULT_SETTINGS,
 
         completeOnboarding: ({ name, phone, bankId, pin, pinLength, accountNumber, extraBankIds = [] }) => {
-          const account = makeAccount(bankId, pin, pinLength, STARTING_BALANCE, true, accountNumber);
+          const account = makeAccount(bankId, pin, pinLength, lakhBalance(), true, accountNumber);
           const extras = extraBankIds
             .filter((id) => id !== bankId)
-            .map((id, i) => makeAccount(id, pin, pinLength, [8420.5, 3150.75, 612.4][i % 3], false));
+            .map((id) => makeAccount(id, pin, pinLength, lakhBalance(), false));
           const seed = buildSeed(Date.now(), account.id, SEED_CONTACTS, SEED_MERCHANTS);
           const bank = getBank(bankId);
           const user: User = {
@@ -263,8 +272,7 @@ export const useAppStore = create<AppState>()(
 
         addAccount: (bankId, pin, pinLength, accountNumber) => {
           const hasAccounts = get().accounts.length > 0;
-          const balance = 5000 + Math.floor(Math.random() * 55) * 1000 + Math.floor(Math.random() * 100);
-          const account = makeAccount(bankId, pin, pinLength, balance, !hasAccounts, accountNumber);
+          const account = makeAccount(bankId, pin, pinLength, lakhBalance(), !hasAccounts, accountNumber);
           set((s) => ({ accounts: [...s.accounts, account] }));
           notify({
             kind: "system",
@@ -559,14 +567,18 @@ export const useAppStore = create<AppState>()(
     },
     {
       name: "zop-store",
-      version: 5,
+      version: 7,
       storage: createJSONStorage(() => localStorage),
       // v3/v4 changed the default profile and linked banks and switched to the dark kit look; start fresh, keep language/toggles.
+      // v6 puts every linked bank at ₹30 lakh + thousands; v7 turns "Disable payments" on. Everything else is kept.
       migrate: (persisted, version) => {
         const prev = (persisted ?? {}) as Partial<DataState>;
         if (version < 5)
-          return { ...INITIAL_DATA, settings: { ...DEFAULT_SETTINGS, ...(prev.settings ?? {}), theme: "dark" } } as unknown as AppState;
-        return prev as unknown as AppState;
+          return { ...INITIAL_DATA, settings: { ...DEFAULT_SETTINGS, ...(prev.settings ?? {}), theme: "dark", paymentsDisabled: true } } as unknown as AppState;
+        let next = prev;
+        if (version < 6 && next.accounts) next = { ...next, accounts: next.accounts.map((a) => ({ ...a, balance: lakhBalance() })) };
+        if (version < 7) next = { ...next, settings: { ...DEFAULT_SETTINGS, ...(next.settings ?? {}), paymentsDisabled: true } };
+        return next as unknown as AppState;
       },
     }
   )
@@ -574,7 +586,7 @@ export const useAppStore = create<AppState>()(
 
 /* ---------- selectors / helpers ---------- */
 
-/** Hint text for the PIN pad while an account still uses the built-in demo PIN. */
+/** Hint text for the PIN pad while an account still uses the built-in UPI PIN. */
 export function defaultPinHint(account?: BankAccount): string | undefined {
   if (!account || account.locked) return undefined;
   return hashPin(DEFAULT_PROFILE.pin, account.id) === account.pinHash ? `Default UPI PIN: ${DEFAULT_PROFILE.pin}` : undefined;

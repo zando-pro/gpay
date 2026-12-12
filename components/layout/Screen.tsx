@@ -18,7 +18,7 @@ interface ScreenProps {
   bodyClassName?: string;
   headerClassName?: string;
   hideHeader?: boolean;
-  hideDemo?: boolean;
+  hideUPI?: boolean;
 }
 
 export function useGoBack(fallback = "/") {
@@ -43,7 +43,7 @@ export function Screen({
   bodyClassName,
   headerClassName,
   hideHeader,
-  hideDemo,
+  hideUPI,
 }: ScreenProps) {
   const goBack = useGoBack(backHref);
   const BackIcon = closeIcon ? X : ArrowLeft;

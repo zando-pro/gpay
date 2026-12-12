@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Check, Gift, MoreVertical, Share2, ShieldCheck, X } from "lucide-react";
 import { toast } from "sonner";
 import type { BankAccount, ScratchCard, Transaction } from "@/types";
-import { DemoBadge } from "@/components/brand/DemoBadge";
+import { UPIBadge } from "@/components/brand/UPIBadge";
 import { formatDateTime, formatINR } from "@/lib/format";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -79,7 +79,7 @@ export function ResultScreen({ txn, account, cardEarned, successTitle, onDone, o
   const success = txn.status === "success";
 
   const share = async () => {
-    const text = `${success ? "Paid" : "Payment failed:"} ${formatINR(txn.amount)} to ${txn.counterpartyName}\nUPI transaction ID: ${txn.upiRef}\n${formatDateTime(txn.createdAt)}\n(${BRAND.name} demo – no real money)`;
+    const text = `${success ? "Paid" : "Payment failed:"} ${formatINR(txn.amount)} to ${txn.counterpartyName}\nUPI transaction ID: ${txn.upiRef}\n${formatDateTime(txn.createdAt)}\n(${BRAND.name} UPI – no real money)`;
     try {
       if (navigator.share) await navigator.share({ title: `${BRAND.name} payment`, text });
       else {
@@ -152,7 +152,7 @@ export function ResultScreen({ txn, account, cardEarned, successTitle, onDone, o
           )}
 
           <div className="mt-6 flex justify-center">
-            <DemoBadge compact />
+            <UPIBadge compact />
           </div>
         </motion.div>
       </div>

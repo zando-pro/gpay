@@ -1,12 +1,12 @@
-# Z and O Pay
+# UPI Pay
 
-A UPI payments **demo** Progressive Web App built for an academic / portfolio project.
+A UPI payments **UPI** Progressive Web App built for an academic / portfolio project.
 It follows the screen structure and interaction patterns of popular Indian UPI apps
 (Material Design 3, chat-style payments, NPCI-style UPI PIN pad) under its own brand.
 
-> **Demo only – no real money.** There is no backend, no bank or NPCI connection and no SMS.
+> **UPI only – no real money.** There is no backend, no bank or NPCI connection and no SMS.
 > Every balance, payment and reward is simulated in the browser (localStorage).
-> A "Demo – no real money" badge is shown in the header, on the PIN pad, on success screens and on shared receipts.
+> A "UPI – no real money" badge is shown in the header, on the PIN pad, on success screens and on shared receipts.
 
 ## Features
 
@@ -67,7 +67,7 @@ npm start
 
 Regenerate icons after changing the logo: `npm run icons`.
 
-**Demo tips**
+**UPI tips**
 - UPI PIN: **1234** (shown on the PIN pad until you change it in Profile → Change UPI PIN).
 - Adding a bank account: debit-card check accepts any 6 digits + any valid MM/YY.
 - See a declined payment: pay more than ₹1,00,000, or pay the UPI ID `decline@okaxis`.
@@ -79,7 +79,7 @@ Regenerate icons after changing the logo: `npm run icons`.
 
 ```bash
 git add .
-git commit -m "Z and O Pay demo"
+git commit -m "UPI Pay"
 git push origin main
 ```
 
@@ -104,4 +104,4 @@ Vercel serves the app over HTTPS, so the camera QR scanner works on phones. The 
 ## Disclaimer
 
 This project is not affiliated with, endorsed by, or connected to Google, NPCI, any bank, biller or telecom operator.
-Operator, biller and bank names are used only as mock labels. Bank logos in `public/banks/` are trademarks of their respective banks, sourced from Wikimedia Commons / Wikipedia and shown only to identify each bank in this non-commercial demo. Do not enter real card details or real UPI PINs.
+Operator, biller and bank names are used only as mock labels. Bank logos in `public/banks/` are trademarks of their respective banks, sourced from Wikimedia Commons / Wikipedia and shown only to identify each bank in this non-commercial UPI. Do not enter real card details or real UPI PINs.

@@ -10,8 +10,9 @@ import { PinPad } from "./PinPad";
 import { useBiometricCheck } from "./useBiometricCheck";
 import { ProcessingScreen } from "./ProcessingScreen";
 import { ResultScreen } from "./ResultScreen";
+import { BLOCKED_MESSAGE, BLOCKED_TITLE, BlockedSheet } from "./BlockedSheet";
 
-type Step = "auth" | "processing" | "result";
+type Step = "auth" | "processing" | "result" | "blocked";
 
 interface PaymentFlowProps {
   intent: PaymentIntent;
@@ -30,6 +31,7 @@ export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: Paym
   const verifyPin = useAppStore((s) => s.verifyPin);
   const pay = useAppStore((s) => s.pay);
   const recordFailedPayment = useAppStore((s) => s.recordFailedPayment);
+  const paymentsDisabled = useAppStore((s) => !!s.settings.paymentsDisabled);
 
   const [step, setStep] = useState<Step>("auth");
   const [error, setError] = useState<string | null>(account?.locked ? "Your UPI PIN is locked. Reset it from Profile → Forgot UPI PIN." : null);
@@ -45,6 +47,14 @@ export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: Paym
     setError(null);
     setStep("processing");
     window.setTimeout(() => {
+      // Settings → Disable payments: nothing is debited, the "blocked by the bank" sheet opens instead.
+      if (paymentsDisabled) {
+        recordFailedPayment(intent, `${BLOCKED_TITLE}. ${BLOCKED_MESSAGE}`);
+        playErrorTone();
+        vibrate(250);
+        setStep("blocked");
+        return;
+      }
       const res = pay(intent);
       setResult(res);
       setStep("result");
@@ -99,6 +109,9 @@ export function PaymentFlow({ intent, onCancel, onFinished, successTitle }: Paym
   };
 
   if (step === "processing") return <ProcessingScreen amount={intent.amount} payeeName={intent.payee.name} />;
+
+  // Dismiss goes back to the amount screen.
+  if (step === "blocked") return <BlockedSheet open bankId={account.bankId} onDismiss={onCancel} />;
 
   if (step === "result" && result) {
     return (

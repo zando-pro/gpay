@@ -2,7 +2,7 @@
   "name": "z-and-o-pay",
   "version": "1.0.0",
   "private": true,
-  "description": "Z and O Pay – a UPI payments demo PWA (no real money).",
+  "description": "Google – a UPI payments UPI PWA (no real money).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

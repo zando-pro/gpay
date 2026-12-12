@@ -2,7 +2,7 @@ import { BRAND } from "@/lib/brand";
 
 /**
  * Device fingerprint / screen-lock check through WebAuthn (a platform authenticator
- * with user verification). Demo only: there is no server, so the result is trusted
+ * with user verification). UPI only: there is no server, so the result is trusted
  * as-is and no signature is checked. The credential id is kept in localStorage.
  */
 
@@ -10,8 +10,29 @@ const STORAGE_KEY = "zo-biometric-credential";
 
 export type BiometricResult = "ok" | "cancelled" | "unavailable";
 
+/**
+ * Inside the Android app (APK) the page runs in a WebView without WebAuthn; the app's
+ * native "AppBiometric" plugin shows the phone's fingerprint prompt instead.
+ */
+type NativeBridge = { nativePromise: (plugin: string, method: string, options?: object) => Promise<Record<string, unknown>> };
+function nativeBridge(): NativeBridge | null {
+  if (typeof window === "undefined") return null;
+  const cap = (window as unknown as { Capacitor?: Partial<NativeBridge> & { isNativePlatform?: () => boolean } }).Capacitor;
+  if (!cap || typeof cap.nativePromise !== "function") return null;
+  if (cap.isNativePlatform && !cap.isNativePlatform()) return null;
+  return cap as NativeBridge;
+}
+
 /** True when this device can verify the user with fingerprint, face or screen lock. */
 export async function isBiometricAvailable(): Promise<boolean> {
+  const native = nativeBridge();
+  if (native) {
+    try {
+      return (await native.nativePromise("AppBiometric", "isAvailable", {})).available === true;
+    } catch {
+      return false;
+    }
+  }
   try {
     if (typeof window === "undefined" || !window.isSecureContext || !window.PublicKeyCredential) return false;
     return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
@@ -60,6 +81,15 @@ async function register(): Promise<void> {
  * from a tap handler: Safari only shows the prompt during a user gesture.
  */
 export async function verifyWithBiometric(): Promise<BiometricResult> {
+  const native = nativeBridge();
+  if (native) {
+    try {
+      const { result } = await native.nativePromise("AppBiometric", "verify", {});
+      return result === "ok" || result === "cancelled" ? result : "unavailable";
+    } catch {
+      return "unavailable";
+    }
+  }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) {

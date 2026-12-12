@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, BellRing, Check, ChevronRight, History, KeyRound, Landmark, LockKeyhole, Moon, RotateCcw, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Ban, Bell, BellRing, Check, ChevronRight, History, KeyRound, Landmark, LockKeyhole, Moon, RotateCcw, ShieldCheck, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Screen } from "@/components/layout/Screen";
 import { Logo } from "@/components/brand/Logo";
@@ -65,6 +65,14 @@ export default function SettingsPage() {
             <span className="block text-[16px] text-muted-foreground">Banners for payments you receive</span>
           </span>
           <Switch checked={settings.notifications} onCheckedChange={(v) => updateSettings({ notifications: v })} aria-label="Payment notifications" />
+        </label>
+        <label className="flex min-h-[68px] items-center gap-5 px-5">
+          <Ban className="h-6 w-6 text-primary" strokeWidth={1.8} />
+          <span className="flex-1">
+            <span className="block text-[18px]">Disable payments</span>
+            <span className="block text-[16px] text-muted-foreground">Payments show &quot;blocked by the bank&quot;</span>
+          </span>
+          <Switch checked={!!settings.paymentsDisabled} onCheckedChange={(v) => updateSettings({ paymentsDisabled: v })} aria-label="Disable payments" />
         </label>
         <Row icon={BellRing} label="Notification centre" href="/notifications" />
         <Row icon={ShieldCheck} label={t("privacy")} href="/profile/privacy" />

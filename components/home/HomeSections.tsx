@@ -420,7 +420,7 @@ export function RewardsSection() {
         className="relative mx-[22px] mt-8 flex h-[130px] w-[calc(100%-44px)] flex-col overflow-hidden rounded-2xl bg-card p-4 text-left"
       >
         <span className="text-[15px] leading-5">New welcome back offer</span>
-        <span className="mt-0.5 max-w-[280px] text-[15px] leading-5 text-muted-foreground">Earn ₹50 when you welcome friends back to Z and O Pay</span>
+        <span className="mt-0.5 max-w-[280px] text-[15px] leading-5 text-muted-foreground">Earn ₹50 when you welcome friends back to UPI Pay</span>
         <span className="mt-auto text-[15px] font-medium text-primary">Invite &amp; earn</span>
         <span className="absolute bottom-0 right-0 h-[64px] w-[120px]">
           <InviteArt />

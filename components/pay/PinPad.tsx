@@ -21,7 +21,7 @@ export interface PinPadProps {
   onSubmit: (pin: string) => void;
   onCancel: () => void;
   footerNote?: string;
-  /** Small helper line under the PIN dots, e.g. the demo PIN. */
+  /** Small helper line under the PIN dots, e.g. the UPI PIN. */
   hint?: string;
   /** Show the X (cancel) button in the header. Escape still cancels when hidden. */
   showClose?: boolean;

@@ -15,7 +15,7 @@ export function TxnBubble({ txn }: { txn: Transaction }) {
     <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
       <Link href={`/receipt/${txn.id}`} className="w-[232px] rounded-2xl bg-[#e9eef6] px-4 pb-3.5 pt-4 transition-colors hover:brightness-110 dark:bg-[#303030]">
         <p className="text-[15px] font-medium tracking-wide">{txn.kind === "self" ? "Payment to own account" : mine ? `Payment to ${first}` : "Payment to you"}</p>
-        <p className={cn("mt-2 text-[32px] leading-none", failed && "text-muted-foreground line-through")}>{formatAmount(txn.amount)}</p>
+        <p className={cn("mt-2 text-[32px] leading-none", failed && "text-muted-foreground")}>{formatAmount(txn.amount)}</p>
         {txn.note && <p className="mt-2 text-[14px] text-muted-foreground">{txn.note}</p>}
         <p className="mt-4 flex items-center gap-2 text-[13px]">
           {failed ? <XCircle className="h-4 w-4 fill-destructive text-background" /> : <CheckCircle2 className="h-4 w-4 fill-success text-background" />}

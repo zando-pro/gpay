@@ -114,4 +114,6 @@ export interface Settings {
   simulateIncoming: boolean;
   discoverable: boolean;
   personalisation: boolean;
+  /** When on, every payment fails with "This account is blocked by the bank". Off by default. */
+  paymentsDisabled: boolean;
 }

@@ -6,7 +6,7 @@ import { useAppStore } from "@/store/useAppStore";
 
 const en = {
   search: "Pay friends and businesses",
-  demo: "Demo – no real money",
+  UPI: "UPI – no real money",
   scanQr: "Scan any QR code",
   payContacts: "Pay contacts",
   payPhone: "Pay phone number",
@@ -84,7 +84,7 @@ type Dict = Record<TKey, string>;
 
 const ta: Dict = {
   search: "நண்பர்கள் மற்றும் வணிகங்களுக்குப் பணம் செலுத்துங்கள்",
-  demo: "டெமோ – உண்மையான பணம் இல்லை",
+  UPI: "டெமோ – உண்மையான பணம் இல்லை",
   scanQr: "QR குறியீட்டை ஸ்கேன் செய்",
   payContacts: "தொடர்புகளுக்குப் பணம்",
   payPhone: "தொலைபேசி எண்ணுக்குப் பணம்",
@@ -159,7 +159,7 @@ const ta: Dict = {
 
 const hi: Dict = {
   search: "दोस्तों और व्यवसायों को भुगतान करें",
-  demo: "डेमो – असली पैसा नहीं",
+  UPI: "डेमो – असली पैसा नहीं",
   scanQr: "कोई भी QR कोड स्कैन करें",
   payContacts: "संपर्कों को भुगतान",
   payPhone: "फ़ोन नंबर पर भुगतान",
