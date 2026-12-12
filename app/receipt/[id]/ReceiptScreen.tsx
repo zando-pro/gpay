@@ -226,15 +226,15 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
       </main>
 
       <div className="shrink-0 rounded-t-[28px] bg-[#e9eef6] px-[18px] pb-6 pt-5 dark:bg-[#2b2c2e] safe-bottom">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <button type="button" onClick={() => toast("Help is coming soon")} className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-input px-4 text-[14px] font-medium">
-            <CircleHelp className="h-4 w-4" /> Having issues?
+        <div className="flex items-center justify-between gap-1.5">
+          <button type="button" onClick={() => toast("Help is coming soon")} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-input px-3 text-[12px] font-medium">
+            <CircleHelp className="h-[15px] w-[15px]" /> Having issues?
           </button>
-          <button type="button" onClick={shareReceipt} disabled={sharing} className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-input px-4 text-[14px] font-medium disabled:opacity-60">
-            {sharing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />} Share
+          <button type="button" onClick={shareReceipt} disabled={sharing} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-input px-3 text-[12px] font-medium disabled:opacity-60">
+            {sharing ? <Loader2 className="h-[15px] w-[15px] animate-spin" /> : <Share2 className="h-[15px] w-[15px]" />} Share
           </button>
-          <button type="button" onClick={() => toast("Split expense is coming soon")} className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-input px-4 text-[14px] font-medium">
-            <Users className="h-4 w-4" /> Split expense
+          <button type="button" onClick={() => toast("Split expense is coming soon")} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-input px-3 text-[12px] font-medium">
+            <Users className="h-[15px] w-[15px]" /> Split expense
           </button>
         </div>
       </div>

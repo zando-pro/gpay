@@ -25,9 +25,9 @@ export const BRAND = {
 export const DEFAULT_PROFILE = {
   name: "Sendhilkumar",
   phone: "9876543210",
-  bankId: "sbi",
+  bankId: "hdfc",
   /** Extra linked accounts (same UPI PIN). */
-  extraBankIds: ["kotak", "canara", "iob"],
+  extraBankIds: ["hsbc"],
   pin: "1234",
   pinLength: 4 as 4 | 6,
 };

@@ -3,6 +3,7 @@ import type { Bank } from "@/types";
 export const BANKS: Bank[] = [
   { id: "sbi", name: "State Bank of India", short: "SBI", color: "#1F4E9C", ifscPrefix: "SBIN", logo: "/banks/sbi.png" },
   { id: "hdfc", name: "HDFC Bank", short: "HDFC", color: "#004C8F", ifscPrefix: "HDFC", logo: "/banks/hdfc.png" },
+  { id: "hsbc", name: "HSBC Bank", short: "HSBC", color: "#DB0011", ifscPrefix: "HSBC", logo: "/banks/hsbc.png" },
   { id: "icici", name: "ICICI Bank", short: "ICICI", color: "#AE282E", ifscPrefix: "ICIC", logo: "/banks/icici.png" },
   { id: "axis", name: "Axis Bank", short: "AXIS", color: "#97144D", ifscPrefix: "UTIB", logo: "/banks/axis.png" },
   { id: "kotak", name: "Kotak Mahindra Bank", short: "KOTAK", color: "#D2232A", ifscPrefix: "KKBK", logo: "/banks/kotak.png" },

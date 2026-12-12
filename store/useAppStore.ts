@@ -29,14 +29,11 @@ import { bannerReceived, bannerInfo } from "@/lib/notify";
 
 export const UPI_LIMIT = 100_000;
 export const MAX_PIN_ATTEMPTS = 3;
-export const STARTING_BALANCE = 30_00_000;
+export const STARTING_BALANCE = 1_00_00_000;
 
-/** ₹30 lakh plus a random number of thousands, e.g. ₹30,47,382.65. Used for every linked bank. */
+/** ₹1 crore. Used for every linked bank. */
 export function lakhBalance(): number {
-  const thousands = (1 + Math.floor(Math.random() * 98)) * 1000;
-  const rest = Math.floor(Math.random() * 1000);
-  const paise = Math.floor(Math.random() * 100) / 100;
-  return Math.round((STARTING_BALANCE + thousands + rest + paise) * 100) / 100;
+  return STARTING_BALANCE;
 }
 export const SCRATCH_CARD_MIN_AMOUNT = 100;
 
@@ -567,7 +564,7 @@ export const useAppStore = create<AppState>()(
     },
     {
       name: "zop-store",
-      version: 8,
+      version: 9,
       storage: createJSONStorage(() => localStorage),
       // v3/v4 changed the default profile and linked banks and switched to the dark kit look; start fresh, keep language/toggles.
       // v6 puts every linked bank at ₹30 lakh + thousands; v7 turns "Disable payments" on. v8 moves UPI handles from @zo* to @ok*. Everything else is kept.
@@ -586,6 +583,12 @@ export const useAppStore = create<AppState>()(
             contacts: next.contacts?.map((c) => ({ ...c, upiId: fix(c.upiId) })),
             transactions: next.transactions?.map((t) => ({ ...t, counterpartyUpi: fix(t.counterpartyUpi) })),
           };
+        }
+        if (version < 9) {
+          // Keep only HDFC + HSBC, each at ₹1 crore.
+          const mk = (bankId: string, primary: boolean) =>
+            makeAccount(bankId, DEFAULT_PROFILE.pin, DEFAULT_PROFILE.pinLength, STARTING_BALANCE, primary);
+          next = { ...next, accounts: [mk("hdfc", true), mk("hsbc", false)] };
         }
         return next as unknown as AppState;
       },
