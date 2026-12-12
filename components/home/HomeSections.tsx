@@ -19,7 +19,6 @@ import {
   Smartphone,
   Trophy,
   Tv,
-  UserRoundCheck,
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
@@ -227,9 +226,6 @@ export function SendMoney() {
     <section aria-label={t("people")}>
       <SectionHeader title={t("people")} />
       <ul className="grid grid-cols-4 gap-y-6 px-[6px]">
-        <GridItem label={t("selfTransfer")} href="/self-transfer" circle="bg-[#d3e3fd] text-[#0b57d0]">
-          <UserRoundCheck className="h-6 w-6" strokeWidth={1.8} />
-        </GridItem>
         {people.map((c) => (
           <li key={c.id}>
             <Link href={`/chat/${c.id}`} className="flex flex-col items-center gap-2.5 px-1 text-center">
