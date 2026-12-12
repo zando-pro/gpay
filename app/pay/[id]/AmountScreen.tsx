@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowRight, ChevronDown, CircleAlert, MoreVertical, ShieldCheck, UserX, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronDown, CircleAlert, Fingerprint, MoreVertical, ShieldCheck, UserX, X } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/common/Avatar";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -205,7 +205,7 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
           <button type="button" className="absolute inset-0 z-10 cursor-default" aria-label="Close" onClick={() => setSheet(false)} />
           <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pb-6 pt-7 dark:bg-[#2b2c2e] safe-bottom" role="dialog" aria-label="Choose account to pay with">
             <p className="text-[14px] text-muted-foreground">Choose account to pay with</p>
-            <button type="button" onClick={() => setPicker(true)} className="mt-4 flex w-full items-center gap-4 rounded-2xl bg-background/70 px-3.5 py-3.5 text-left dark:bg-black/25">
+            <button type="button" onClick={() => setPicker(true)} className="mt-4 flex w-full items-center gap-4 py-2 text-left">
               <BankLogo bankId={account.bankId} size={44} width={64} logoScale={0.9} className="rounded-[4px]" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-medium tracking-wider">
@@ -215,8 +215,8 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
               </span>
               <ChevronDown className="h-6 w-6" />
             </button>
-            <button type="button" onClick={pay} className="mt-6 h-[50px] w-full rounded-full bg-primary text-[16px] font-medium text-primary-foreground">
-              Pay {formatINR(value)}
+            <button type="button" onClick={pay} className="mt-5 flex h-[42px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-medium text-primary-foreground">
+              <Fingerprint className="h-[18px] w-[18px]" /> Pay {formatINR(value)}
             </button>
             <div className="mt-5 flex items-center justify-center gap-2 opacity-70">
               <ShieldCheck className="h-[15px] w-[15px]" />
