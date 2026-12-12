@@ -98,7 +98,7 @@ export function BillPayment({ type }: { type: BillerConfig["type"] }) {
                   kind: "bill",
                   category: type,
                   note: `${t(TITLE[type])} bill`,
-                  payee: { name: biller, upiId: `${biller.toLowerCase().replace(/[^a-z0-9]+/g, "")}@zobillpay` },
+                  payee: { name: biller, upiId: `${biller.toLowerCase().replace(/[^a-z0-9]+/g, "")}@okbillpay` },
                   meta: { [cfg.fieldLabel]: ref, ...bill.extra },
                 })
               }

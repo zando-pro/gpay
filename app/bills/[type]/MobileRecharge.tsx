@@ -59,7 +59,7 @@ export function MobileRecharge() {
                   kind: "recharge",
                   category: "mobile",
                   note: `${plan.data} · ${plan.validity}`,
-                  payee: { name: operator.name, upiId: `${operator.id}.prepaid@zobillpay` },
+                  payee: { name: operator.name, upiId: `${operator.id}.prepaid@okbillpay` },
                   meta: { "Mobile number": formatPhone(number), Operator: operator.name, Circle: detected?.circle ?? "—", Validity: plan.validity },
                 })
               }

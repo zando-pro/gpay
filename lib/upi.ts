@@ -52,7 +52,7 @@ export function buildUpiUri(p: UpiPayload): string {
   return `upi://pay?${params.toString().replace(/\+/g, "%20")}`;
 }
 
-/** "ravi.kumar99@zosbi" -> "Ravi Kumar" */
+/** "ravi.kumar99@oksbi" -> "Ravi Kumar" */
 export function nameFromVpa(vpa: string): string {
   const handle = vpa.split("@")[0] ?? vpa;
   const words = handle

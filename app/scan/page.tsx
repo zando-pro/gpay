@@ -13,7 +13,7 @@ import { vibrate } from "@/lib/sound";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const SAMPLE_QR = buildUpiUri({ pa: "thangam.bakery@zobiz", pn: "THANGAM BAKERY", am: "180", tn: "Cake order", mc: "5462" });
+const SAMPLE_QR = buildUpiUri({ pa: "thangam.bakery@okbiz", pn: "THANGAM BAKERY", am: "180", tn: "Cake order", mc: "5462" });
 
 export default function ScanPage() {
   const t = useT();

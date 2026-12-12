@@ -7,7 +7,6 @@ import {
   Check,
   ChevronRight,
   CircleHelp,
-  Copy,
   CreditCard,
   Globe,
   HandHeart,
@@ -125,13 +124,10 @@ export default function ProfilePage() {
           </Link>
           <div className="absolute inset-x-0 bottom-3 flex items-end gap-3 px-[22px]">
             <div className="min-w-0 flex-1">
-              <h1 className="truncate text-[28px] font-normal leading-8">{user.name}</h1>
+              <h1 className="truncate text-[28px] font-normal uppercase leading-8">{user.name}</h1>
               <button type="button" onClick={copyUpi} className="mt-3 block text-left text-[16px] leading-6" aria-label="Copy UPI ID">
                 UPI ID:
-                <span className="flex items-center gap-1.5">
-                  {user.upiId}
-                  <Copy className="h-3.5 w-3.5 opacity-60" />
-                </span>
+                <span className="block">{user.upiId}</span>
               </button>
               <p className="mt-1.5 flex items-center gap-2.5 text-[16px]">
                 {user.phone}

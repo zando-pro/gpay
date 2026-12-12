@@ -23,9 +23,9 @@ const P2P_NOTES = [
 const P2P_AMOUNTS = [50, 100, 120, 150, 200, 250, 300, 350, 450, 500, 750, 800, 1000, 1200, 1500, 2000, 2500, 3000];
 const MERCHANT_AMOUNTS = [2, 10, 15, 20, 25, 30, 40, 60, 85, 120, 150, 260, 340, 560, 899];
 const BILLS = [
-  { name: "Tamil Nadu Power Distribution (TNPDCL)", upi: "tnpdcl@zobillpay", kind: "bill" as const, category: "electricity", amounts: [742.5, 1186, 963.25] },
-  { name: "Jio Prepaid", upi: "jio.prepaid@zobillpay", kind: "recharge" as const, category: "mobile", amounts: [199, 299, 479] },
-  { name: "Tata Play", upi: "tataplay@zobillpay", kind: "bill" as const, category: "dth", amounts: [350, 420] },
+  { name: "Tamil Nadu Power Distribution (TNPDCL)", upi: "tnpdcl@okbillpay", kind: "bill" as const, category: "electricity", amounts: [742.5, 1186, 963.25] },
+  { name: "Jio Prepaid", upi: "jio.prepaid@okbillpay", kind: "recharge" as const, category: "mobile", amounts: [199, 299, 479] },
+  { name: "Tata Play", upi: "tataplay@okbillpay", kind: "bill" as const, category: "dth", amounts: [350, 420] },
 ];
 const FAIL_REASONS = [
   "Incorrect UPI PIN entered",

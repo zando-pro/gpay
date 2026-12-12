@@ -98,7 +98,7 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
       `${maskUpi(txn.counterpartyUpi)} on ${upiApp(txn.counterpartyUpi)}`,
     ],
   ];
-  if (bank && account && user) details.push([`${sent ? "From" : "To"}: ${user.name} (${bank.name})`, "", `${maskUpi(user.upiId)} on Google Pay`]);
+  if (bank && account && user) details.push([`${sent ? "From" : "To"}: ${user.name.toUpperCase()} (${bank.name})`, "", `${maskUpi(user.upiId)} on Google Pay`]);
   if (toAccount) details.push([`Transferred to: ${getBank(toAccount.bankId).name} ${maskAccount(toAccount.accountNumber)}`, ""]);
   details.push(["Google transaction ID", txn.id]);
   if (txn.note) details.push(["Note", txn.note]);

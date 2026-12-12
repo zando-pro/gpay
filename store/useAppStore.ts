@@ -567,10 +567,10 @@ export const useAppStore = create<AppState>()(
     },
     {
       name: "zop-store",
-      version: 7,
+      version: 8,
       storage: createJSONStorage(() => localStorage),
       // v3/v4 changed the default profile and linked banks and switched to the dark kit look; start fresh, keep language/toggles.
-      // v6 puts every linked bank at ₹30 lakh + thousands; v7 turns "Disable payments" on. Everything else is kept.
+      // v6 puts every linked bank at ₹30 lakh + thousands; v7 turns "Disable payments" on. v8 moves UPI handles from @zo* to @ok*. Everything else is kept.
       migrate: (persisted, version) => {
         const prev = (persisted ?? {}) as Partial<DataState>;
         if (version < 5)
@@ -578,6 +578,15 @@ export const useAppStore = create<AppState>()(
         let next = prev;
         if (version < 6 && next.accounts) next = { ...next, accounts: next.accounts.map((a) => ({ ...a, balance: lakhBalance() })) };
         if (version < 7) next = { ...next, settings: { ...DEFAULT_SETTINGS, ...(next.settings ?? {}), paymentsDisabled: true } };
+        if (version < 8) {
+          const fix = (s: string) => s.replace(/@zo/g, "@ok");
+          next = {
+            ...next,
+            user: next.user ? { ...next.user, upiId: fix(next.user.upiId) } : next.user,
+            contacts: next.contacts?.map((c) => ({ ...c, upiId: fix(c.upiId) })),
+            transactions: next.transactions?.map((t) => ({ ...t, counterpartyUpi: fix(t.counterpartyUpi) })),
+          };
+        }
         return next as unknown as AppState;
       },
     }

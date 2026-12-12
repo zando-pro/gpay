@@ -14,7 +14,6 @@ import {
   SmartphoneNfc,
   Tv,
   UserPlus,
-  UserRoundCheck,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -167,17 +166,6 @@ export default function ContactsPage() {
         <ul>
           {!query && tab === "people" && (
             <>
-              <li>
-                <Link href="/self-transfer" className="flex min-h-[56px] items-center gap-3 px-[22px] py-2 hover:bg-muted">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tile text-tile-foreground">
-                    <UserRoundCheck className="h-4 w-4" />
-                  </span>
-                  <span>
-                    <span className="block text-[15px] leading-5">Self transfer</span>
-                    <span className="block text-[13px] leading-4 text-muted-foreground">Transfer money between your accounts</span>
-                  </span>
-                </Link>
-              </li>
               <li>
                 <button type="button" onClick={() => comingSoon("Split expense")} className="flex min-h-[56px] w-full items-center gap-3 px-[22px] py-2 text-left hover:bg-muted">
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tile text-tile-foreground">
