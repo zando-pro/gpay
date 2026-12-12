@@ -133,6 +133,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // Android back button / edge-swipe: go back in app history instead of closing
+  // the app; only exit when already on the home screen. (Native @capacitor/app.)
+  useEffect(() => {
+    const appPlugin = (window as unknown as { Capacitor?: { Plugins?: { App?: { addListener?: (e: string, cb: () => void) => Promise<{ remove: () => void }>; exitApp?: () => void } } } }).Capacitor?.Plugins?.App;
+    if (!appPlugin?.addListener) return;
+    let handle: { remove: () => void } | undefined;
+    appPlugin
+      .addListener("backButton", () => {
+        if (window.location.pathname !== "/") window.history.back();
+        else appPlugin.exitApp?.();
+      })
+      .then((h) => {
+        handle = h;
+      });
+    return () => handle?.remove();
+  }, []);
+
   // Re-lock whenever the app is reopened after being sent to the background,
   // so a fingerprint is required every time the app is resumed.
   useEffect(() => {
