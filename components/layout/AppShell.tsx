@@ -39,7 +39,7 @@ function BrandMarks() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.85, duration: 0.5 }}
-      className="absolute bottom-10 text-[26px] font-bold tracking-wide text-white/70"
+      className="absolute bottom-12 text-[30px] font-bold tracking-tight text-white"
     >
       Google
     </motion.span>
