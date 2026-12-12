@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowRight, ChevronDown, CircleAlert, MoreVertical, ShieldCheck, UserX, X } from "lucide-react";
 import { toast } from "sonner";
@@ -101,6 +101,21 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
   const account = accounts.find((a) => a.id === accountId) ?? accounts[0];
   const bank = account ? getBank(account.bankId) : undefined;
 
+  // Lift the Next button above the on-screen keyboard while the amount is typed.
+  const [keyboard, setKeyboard] = useState(0);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => setKeyboard(Math.max(0, window.innerHeight - vv.height - vv.offsetTop));
+    vv.addEventListener("resize", onResize);
+    vv.addEventListener("scroll", onResize);
+    onResize();
+    return () => {
+      vv.removeEventListener("resize", onResize);
+      vv.removeEventListener("scroll", onResize);
+    };
+  }, []);
+
   return (
     <div className="relative flex h-full flex-col bg-background">
       <header className="flex h-16 shrink-0 items-center justify-between px-1.5">
@@ -177,7 +192,8 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
           type="button"
           onClick={next}
           disabled={!valid}
-          className="absolute bottom-5 right-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg transition-opacity disabled:opacity-40"
+          style={{ bottom: keyboard > 0 ? keyboard + 16 : undefined }}
+          className="absolute right-5 bottom-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg transition-all disabled:opacity-40"
           aria-label={isRequest ? t("request") : "Next"}
         >
           <ArrowRight className="h-6 w-6" />
