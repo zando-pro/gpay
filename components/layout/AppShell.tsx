@@ -32,19 +32,36 @@ function AnimatedLogo({ size = 168 }: { size?: number }) {
   );
 }
 
+/** The GPay wordmark (under the logo) and the "Google" branding pinned to the bottom. */
+function BrandMarks() {
+  return (
+    <>
+      <motion.span
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55, duration: 0.45, ease: "easeOut" }}
+        className="mt-5 text-[30px] font-medium tracking-tight text-white"
+      >
+        {BRAND.name}
+      </motion.span>
+      <motion.span
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9, duration: 0.5 }}
+        className="absolute bottom-10 text-[17px] font-medium tracking-wide text-white/55"
+      >
+        Google
+      </motion.span>
+    </>
+  );
+}
+
 /** Opening flash / lock screen: the animated GPay logo on the brand dark background (never white). */
 function Splash() {
   return (
     <div className="relative flex h-full flex-col items-center justify-center" style={{ background: "#131313" }}>
       <AnimatedLogo />
-      <motion.span
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.55, duration: 0.45, ease: "easeOut" }}
-        className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white"
-      >
-        {BRAND.name}
-      </motion.span>
+      <BrandMarks />
       <span className="sr-only">Loading</span>
     </div>
   );
@@ -88,14 +105,7 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       }}
     >
       <AnimatedLogo />
-      <motion.span
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.55, duration: 0.45, ease: "easeOut" }}
-        className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white"
-      >
-        {BRAND.name}
-      </motion.span>
+      <BrandMarks />
     </div>
   );
 }
