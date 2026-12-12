@@ -3,17 +3,16 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CameraOff, Flashlight, FlashlightOff, ImageUp, MoreVertical, QrCode, Sparkles, X } from "lucide-react";
+import { CameraOff, Flashlight, FlashlightOff, ImageUp, MoreVertical, QrCode, X } from "lucide-react";
 import { toast } from "sonner";
 import { QrScanner, scanImageFile } from "@/components/scan/QrScanner";
 import { useGoBack } from "@/components/layout/Screen";
 import { useAppStore } from "@/store/useAppStore";
-import { buildUpiUri, nameFromVpa, parseUpi } from "@/lib/upi";
+import { nameFromVpa, parseUpi } from "@/lib/upi";
 import { vibrate } from "@/lib/sound";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const SAMPLE_QR = buildUpiUri({ pa: "thangam.bakery@okbiz", pn: "THANGAM BAKERY", am: "180", tn: "Cake order", mc: "5462" });
 
 export default function ScanPage() {
   const t = useT();
@@ -143,9 +142,6 @@ export default function ScanPage() {
         <span className="mx-auto mb-4 block h-1 w-6 rounded-full bg-white/70" aria-hidden />
         <p className="text-[17px] font-medium">Scan any QR code to pay</p>
         <p className="mt-1.5 text-[15px] text-white/70">Google Pay • PhonePe • PayTM • UPI</p>
-        <button type="button" onClick={() => handle(SAMPLE_QR)} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A6C6F8]">
-          <Sparkles className="h-3.5 w-3.5" /> Try a sample QR
-        </button>
       </div>
     </div>
   );
