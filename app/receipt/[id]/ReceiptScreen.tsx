@@ -216,6 +216,15 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
             </dl>
           </div>
 
+          <div className="mt-8 flex flex-col items-center gap-0.5 pb-2" aria-label="Powered by UPI">
+            <span className="text-[8px] font-semibold tracking-[0.28em] text-muted-foreground/70">POWERED BY</span>
+            <span className="text-[18px] font-extrabold italic leading-none tracking-tight">
+              <span className="text-[#0b7d3e]">U</span>
+              <span className="text-[#ec7a2c]">P</span>
+              <span className="text-[#0b7d3e]">I</span>
+            </span>
+          </div>
+
         </div>
       </main>
 

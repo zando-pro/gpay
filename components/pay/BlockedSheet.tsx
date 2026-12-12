@@ -6,8 +6,7 @@ import { BankLogo } from "@/components/common/BankLogo";
 import { getBank } from "@/data/banks";
 
 export const BLOCKED_TITLE = "This account has been blocked by your bank";
-export const BLOCKED_MESSAGE =
-  "Your bank has blocked this account, so this payment could not be completed. Your money has not been debited.";
+export const BLOCKED_MESSAGE = "Your money has not been debited.";
 export const BLOCKED_HELP =
   "Please contact your bank's customer care or visit your nearest branch to unblock your account before trying again.";
 
