@@ -171,6 +171,13 @@
   .safe-bottom {
     padding-bottom: max(env(safe-area-inset-bottom), 0px);
   }
+  /* Push content below the status bar when the app draws edge-to-edge. */
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 0px);
+  }
+  .safe-top-2 {
+    padding-top: calc(env(safe-area-inset-top) + 0.75rem);
+  }
 }
 
 /* html5-qrcode renders its own <video>; make it fill the viewfinder. */

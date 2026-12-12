@@ -51,7 +51,7 @@ export function Screen({
   return (
     <div className={cn("flex h-full flex-col bg-background", className)}>
       {!hideHeader && (
-        <header className={cn("z-10 flex h-16 shrink-0 items-center gap-1 bg-background px-1.5", headerClassName)}>
+        <header className={cn("safe-top z-10 flex h-16 shrink-0 items-center gap-1 bg-background px-1.5", headerClassName)}>
           <button
             type="button"
             onClick={onBack ?? goBack}

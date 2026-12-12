@@ -56,7 +56,8 @@ export default function MoneyPage() {
           <button
             type="button"
             onClick={() => comingSoon("More options")}
-            className="tap absolute right-1 top-1 inline-flex items-center justify-center rounded-full text-white"
+            style={{ top: "calc(env(safe-area-inset-top) + 0.25rem)" }}
+            className="tap absolute right-1 inline-flex items-center justify-center rounded-full text-white"
             aria-label="More options"
           >
             <MoreVertical className="h-6 w-6" />

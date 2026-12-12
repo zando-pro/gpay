@@ -119,7 +119,7 @@ export default function ProfilePage() {
         {/* Profile header */}
         <div className="relative h-[236px] overflow-hidden">
           <NightHillsArt />
-          <Link href="/profile/settings" className="tap absolute right-1 top-1 inline-flex items-center justify-center rounded-full" aria-label="Settings">
+          <Link href="/profile/settings" style={{ top: "calc(env(safe-area-inset-top) + 0.25rem)" }} className="tap absolute right-1 inline-flex items-center justify-center rounded-full" aria-label="Settings">
             <MoreVertical className="h-6 w-6" />
           </Link>
           <div className="absolute inset-x-0 bottom-3 flex items-end gap-3 px-[22px]">

@@ -123,8 +123,8 @@ export default function BalancePage() {
 
           {/* Balance card: static amount on top, bank + account type bottom-left, bank logo bottom-right. */}
           <div className="mx-4 rounded-[22px] bg-surface px-5 pb-5 pt-6">
-            <p className="flex items-baseline font-normal leading-none tracking-tight">
-              <span className="text-[27px]">₹</span>
+            <p className="flex items-center font-normal leading-none tracking-tight">
+              <span className="text-[28px]">₹</span>
               <span className="text-[42px]">{formatINR(active.balance).replace(/^₹/, "")}</span>
             </p>
             <div className="mt-12 flex items-end justify-between gap-3">

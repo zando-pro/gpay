@@ -113,7 +113,7 @@ export function HomeHero() {
   const user = useAppStore((s) => s.user);
   return (
     <div className="relative overflow-hidden rounded-b-[20px] bg-hero">
-      <div className="relative flex items-center gap-3 px-[22px] pt-3">
+      <div className="safe-top-2 relative flex items-center gap-3 px-[22px]">
         <Link
           href="/contacts"
           className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-full bg-[#e9eef6] px-4 text-[#444746] dark:bg-[#28292c] dark:text-muted-foreground"
