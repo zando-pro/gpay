@@ -187,21 +187,26 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
       {sheet && account && bank && (
         <>
           <button type="button" className="absolute inset-0 z-10 cursor-default" aria-label="Close" onClick={() => setSheet(false)} />
-          <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pb-5 pt-6 dark:bg-[#2b2c2e] safe-bottom" role="dialog" aria-label="Choose account to pay with">
-            <p className="text-[17px]">Choose account to pay with</p>
-            <button type="button" onClick={() => setPicker(true)} className="mt-5 flex w-full items-center gap-4 text-left">
-              <BankLogo bankId={account.bankId} size={40} width={60} logoScale={0.9} className="rounded-[3px]" />
+          <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pb-6 pt-7 dark:bg-[#2b2c2e] safe-bottom" role="dialog" aria-label="Choose account to pay with">
+            <p className="text-[14px] text-muted-foreground">Choose account to pay with</p>
+            <button type="button" onClick={() => setPicker(true)} className="mt-4 flex w-full items-center gap-4 rounded-2xl bg-background/70 px-3.5 py-3.5 text-left dark:bg-black/25">
+              <BankLogo bankId={account.bankId} size={44} width={64} logoScale={0.9} className="rounded-[4px]" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[17px] font-medium tracking-wider">
+                <span className="block truncate text-[16px] font-medium tracking-wider">
                   {bank.name} ••••{account.accountNumber.slice(-4)}
                 </span>
                 <span className="block text-[13px] text-muted-foreground">{account.type} account</span>
               </span>
               <ChevronDown className="h-6 w-6" />
             </button>
-            <button type="button" onClick={pay} className="mt-5 h-[34px] w-full rounded-full bg-primary text-[15px] font-medium text-primary-foreground">
+            <button type="button" onClick={pay} className="mt-6 h-[50px] w-full rounded-full bg-primary text-[16px] font-medium text-primary-foreground">
               Pay {formatINR(value)}
             </button>
+            <div className="mt-5 flex items-center justify-center gap-2 opacity-70">
+              <ShieldCheck className="h-[15px] w-[15px]" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/upi-white.png" alt="UPI" width={56} height={20} style={{ width: 56, height: "auto" }} />
+            </div>
           </div>
         </>
       )}
