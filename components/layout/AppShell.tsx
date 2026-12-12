@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
-import { Toaster } from "sonner";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated } from "@/store/useHydrated";
-import { LogoMark } from "@/components/brand/Logo";
+import { LOGO_SPLASH_DATA_URI } from "@/components/brand/logo-data-uri";
 import { ThemeSync } from "./ThemeSync";
 
 function Splash() {
   return (
     <div className="relative flex h-full flex-col items-center justify-center bg-background">
-      <LogoMark size={96} />
-      <span className="absolute bottom-16 text-[30px] font-medium tracking-tight text-foreground">Z and O Pay</span>
+      {/* Inlined data URI so the Google Pay logo paints instantly on the opening flash. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={LOGO_SPLASH_DATA_URI} width={96} height={96} alt="Google Pay logo" style={{ width: 96, height: 96 }} />
+      <span className="absolute bottom-16 text-[30px] font-medium tracking-tight text-foreground">UPI Pay</span>
       <span className="sr-only">Loading</span>
     </div>
   );
@@ -28,7 +29,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
   const onboarded = useAppStore((s) => s.onboarded);
   const setupDefaultProfile = useAppStore((s) => s.setupDefaultProfile);
-  const theme = useAppStore((s) => s.settings.theme);
   const blocked = !hydrated || !onboarded;
 
   useEffect(() => {
@@ -43,23 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <ThemeSync />
         {blocked ? <Splash /> : children}
-        <Toaster
-          position="bottom-center"
-          theme={theme === "system" ? "system" : theme}
-          offset={92}
-          gap={8}
-          visibleToasts={1}
-          duration={2500}
-          toastOptions={{
-            unstyled: true,
-            classNames: {
-              toast:
-                "flex w-[calc(100%-32px)] mx-4 items-center gap-3 rounded-[4px] bg-[#313033] px-4 py-3.5 text-[15px] text-[#F4EFF4] shadow-lg dark:bg-[#E3E3E3] dark:text-[#1f1f1f]",
-              description: "text-[13px] opacity-80",
-              icon: "hidden",
-            },
-          }}
-        />
+        {/* No <Toaster />: pop-up messages ("… is coming soon", help, success notes) are turned off app-wide. */}
       </div>
     </div>
   );
