@@ -101,18 +101,16 @@ export default function ScanPage() {
       </header>
 
       <div className="relative z-10 flex flex-1 flex-col items-center pt-6">
-        {/* Viewfinder */}
-        <div className="relative h-[300px] w-[310px]">
-          <div className="absolute inset-[10px] rounded-[20px] bg-white/10" />
+        {/* Viewfinder: four Google-coloured corner brackets, like Google Pay. */}
+        <div className="relative h-[330px] w-[330px] max-w-[86vw]">
           {[
-            "left-0 top-0 border-l-[5px] border-t-[5px] rounded-tl-[26px]",
-            "right-0 top-0 border-r-[5px] border-t-[5px] rounded-tr-[26px]",
-            "bottom-0 left-0 border-b-[5px] border-l-[5px] rounded-bl-[26px]",
-            "bottom-0 right-0 border-b-[5px] border-r-[5px] rounded-br-[26px]",
+            { pos: "left-0 top-0 border-l-[5px] border-t-[5px] rounded-tl-[28px]", color: "border-[#EA4335]" },
+            { pos: "right-0 top-0 border-r-[5px] border-t-[5px] rounded-tr-[28px]", color: "border-[#FBBC04]" },
+            { pos: "bottom-0 left-0 border-b-[5px] border-l-[5px] rounded-bl-[28px]", color: "border-[#4285F4]" },
+            { pos: "bottom-0 right-0 border-b-[5px] border-r-[5px] rounded-br-[28px]", color: "border-[#34A853]" },
           ].map((c) => (
-            <span key={c} className={cn("pointer-events-none absolute h-14 w-14 border-white", c)} />
+            <span key={c.pos} className={cn("pointer-events-none absolute h-16 w-16", c.color, c.pos)} />
           ))}
-          {!error && <span className="pointer-events-none absolute inset-x-6 h-0.5 animate-scanline rounded-full bg-[#A6C6F8] shadow-[0_0_12px_2px_rgba(166,198,248,.7)]" />}
           {error && (
             <div className="absolute inset-[10px] flex flex-col items-center justify-center gap-3 rounded-[20px] bg-black/80 px-6 text-center" role="alert">
               <CameraOff className="h-9 w-9 text-white/80" />
@@ -144,9 +142,9 @@ export default function ScanPage() {
       <div className="relative z-20 shrink-0 rounded-t-[28px] bg-[#2b2c2e] px-5 pb-6 pt-3 text-center safe-bottom">
         <span className="mx-auto mb-4 block h-1 w-6 rounded-full bg-white/70" aria-hidden />
         <p className="text-[17px] font-medium">Scan any QR code to pay</p>
-        <p className="mt-1.5 text-[15px] text-white/70">Works with any UPI app QR code</p>
-        <button type="button" onClick={() => handle(SAMPLE_QR)} className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#A6C6F8]">
-          <Sparkles className="h-4 w-4" /> Try a sample QR
+        <p className="mt-1.5 text-[15px] text-white/70">Google Pay • PhonePe • PayTM • UPI</p>
+        <button type="button" onClick={() => handle(SAMPLE_QR)} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A6C6F8]">
+          <Sparkles className="h-3.5 w-3.5" /> Try a sample QR
         </button>
       </div>
     </div>
