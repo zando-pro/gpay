@@ -216,13 +216,9 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
             </dl>
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-0.5 pb-2" aria-label="Powered by UPI">
-            <span className="text-[8px] font-semibold tracking-[0.28em] text-muted-foreground/70">POWERED BY</span>
-            <span className="text-[18px] font-extrabold italic leading-none tracking-tight">
-              <span className="text-[#0b7d3e]">U</span>
-              <span className="text-[#ec7a2c]">P</span>
-              <span className="text-[#0b7d3e]">I</span>
-            </span>
+          <div className="mt-8 flex justify-center pb-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/upi-white.png" alt="Powered by UPI" width={104} height={38} style={{ width: 104, height: "auto" }} className="opacity-80" />
           </div>
 
         </div>
