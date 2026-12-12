@@ -46,6 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+        {/* Paint the canvas dark before any CSS/React loads, so the opening flash is never white. */}
+        <style dangerouslySetInnerHTML={{ __html: "html,body{background-color:#131313!important;color-scheme:dark}" }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans">
