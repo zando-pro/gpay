@@ -154,7 +154,7 @@ export default function BalancePage() {
                     <Link href={`/receipt/${tx.id}`} className="flex min-h-[76px] items-center gap-4 px-5 py-2 hover:bg-muted">
                       <TxnIcon txn={tx} contact={contacts.find((c) => c.id === tx.contactId)} size={40} />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[17px] font-bold uppercase leading-snug text-foreground/90">{tx.counterpartyName}</span>
+                        <span className="block text-[17px] font-normal uppercase leading-snug text-foreground/90">{tx.counterpartyName}</span>
                         <span className="mt-0.5 block text-[14px] font-medium text-foreground/70">{rowDate(tx.createdAt)}</span>
                       </span>
                       <span className={cn("self-start pt-2 text-[16px] font-medium", credit ? "text-success" : "text-foreground/80")}>

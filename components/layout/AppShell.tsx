@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated } from "@/store/useHydrated";
 import { LOGO_SPLASH_DATA_URI } from "@/components/brand/logo-data-uri";
@@ -8,14 +9,42 @@ import { isBiometricAvailable, verifyWithBiometric } from "@/lib/biometric";
 import { BRAND } from "@/lib/brand";
 import { ThemeSync } from "./ThemeSync";
 
-/** Opening flash / lock screen: just the GPay logo on the brand dark background (never white). */
+/**
+ * The GPay logo with the Google Pay–style opening animation: a quick scale-up with a
+ * slight overshoot and fade, then a soft continuous breathing pulse while the app loads.
+ */
+function AnimatedLogo({ size = 168 }: { size?: number }) {
+  return (
+    <motion.div
+      initial={{ scale: 0.5, opacity: 0 }}
+      animate={{ scale: [0.5, 1.09, 0.98, 1], opacity: [0, 1, 1, 1] }}
+      transition={{ duration: 0.85, times: [0, 0.55, 0.8, 1], ease: [0.22, 1, 0.36, 1] }}
+    >
+      <motion.div
+        animate={{ scale: [1, 1.045, 1] }}
+        transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, delay: 0.9 }}
+      >
+        {/* Inlined data URI so the logo paints instantly on the opening flash. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LOGO_SPLASH_DATA_URI} width={size} height={size} alt={`${BRAND.name} logo`} style={{ width: size, height: size }} />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** Opening flash / lock screen: the animated GPay logo on the brand dark background (never white). */
 function Splash() {
   return (
     <div className="relative flex h-full flex-col items-center justify-center" style={{ background: "#131313" }}>
-      {/* Inlined data URI so the logo paints instantly on the opening flash. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LOGO_SPLASH_DATA_URI} width={168} height={168} alt={`${BRAND.name} logo`} style={{ width: 168, height: 168 }} />
-      <span className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white">{BRAND.name}</span>
+      <AnimatedLogo />
+      <motion.span
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55, duration: 0.45, ease: "easeOut" }}
+        className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white"
+      >
+        {BRAND.name}
+      </motion.span>
       <span className="sr-only">Loading</span>
     </div>
   );
@@ -58,9 +87,15 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
         if (!inFlight.current) void verifyWithBiometric().then((r) => r === "ok" && onUnlock());
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LOGO_SPLASH_DATA_URI} width={168} height={168} alt={`${BRAND.name} logo`} style={{ width: 168, height: 168 }} />
-      <span className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white">{BRAND.name}</span>
+      <AnimatedLogo />
+      <motion.span
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55, duration: 0.45, ease: "easeOut" }}
+        className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white"
+      >
+        {BRAND.name}
+      </motion.span>
     </div>
   );
 }
