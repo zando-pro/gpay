@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { toBlob } from "html-to-image";
-import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, CircleHelp, Copy, Download, FileQuestion, Loader2, MoreVertical, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, CircleHelp, Copy, Download, FileQuestion, Loader2, MoreVertical, Share2, Users, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Screen, useGoBack } from "@/components/layout/Screen";
 import { BankLogo } from "@/components/common/BankLogo";
 import { TxnIcon } from "@/components/history/TxnRow";
 import { EmptyState } from "@/components/common/EmptyState";
-import { DemoBadge } from "@/components/brand/DemoBadge";
+import { UPIBadge } from "@/components/brand/UPIBadge";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/store/useAppStore";
 import { getBank } from "@/data/banks";
-import { formatAmount, formatDateTime, formatTime, maskAccount } from "@/lib/format";
+import { formatAmount, formatDateTime, formatTime, maskAccount, maskUpi, upiApp } from "@/lib/format";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -96,12 +96,12 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
     [
       sent ? `To: ${txn.counterpartyName}` : `From: ${txn.counterpartyName}`,
       "",
-      txn.counterpartyUpi,
+      `${maskUpi(txn.counterpartyUpi)} on ${upiApp(txn.counterpartyUpi)}`,
     ],
   ];
-  if (bank && account) details.push([`${sent ? "From" : "To"}: ${bank.name} ${maskAccount(account.accountNumber)}`, "", `${BRAND.name} • ${user?.upiId ?? ""}`]);
+  if (bank && account && user) details.push([`${sent ? "From" : "To"}: ${user.name} (${bank.name})`, "", `${maskUpi(user.upiId)} on Google Pay`]);
   if (toAccount) details.push([`Transferred to: ${getBank(toAccount.bankId).name} ${maskAccount(toAccount.accountNumber)}`, ""]);
-  details.push([`${BRAND.name} transaction ID`, txn.id]);
+  details.push(["Google transaction ID", txn.id]);
   if (txn.note) details.push(["Note", txn.note]);
   for (const [k, v] of Object.entries(txn.meta ?? {})) details.push([k, v]);
 
@@ -136,6 +136,17 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
               <span className="mr-1.5 mt-2 text-[32px] leading-none">₹</span>
               <span className="text-[52px] font-normal leading-none">{formatAmount(txn.amount).replace("₹", "")}</span>
             </p>
+            {txn.category && (
+              <span className="mt-4 rounded-md bg-muted px-3 py-1 text-[13px] text-foreground/90">{txn.category}</span>
+            )}
+            {success && sent && contact && (
+              <Link
+                href={`/pay/${contact.id}`}
+                className="mt-4 inline-flex h-[38px] items-center rounded-full bg-primary/15 px-7 text-[15px] font-medium text-primary"
+              >
+                Pay again
+              </Link>
+            )}
             <p className="mt-5 flex items-center gap-1.5 text-[15px] font-medium">
               {success ? <CheckCircle2 className="h-4 w-4 fill-success text-background" /> : <XCircle className="h-4 w-4 fill-destructive text-background" />}
               {success ? "Completed" : "Failed"}
@@ -208,15 +219,23 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
 
           <p className="mx-auto mt-5 max-w-[300px] text-center text-[13px] leading-4">Payments may take up to 3 working days to be reflected in your account</p>
           <div className="mt-3 flex justify-center">
-            <DemoBadge compact />
+            <UPIBadge compact />
           </div>
         </div>
       </main>
 
-      <div className="shrink-0 rounded-t-[28px] bg-[#e9eef6] px-[22px] pb-6 pt-5 dark:bg-[#2b2c2e] safe-bottom">
-        <button type="button" onClick={() => toast("Help is coming soon")} className="inline-flex h-[38px] items-center gap-2 rounded-lg border border-input px-4 text-[15px] font-medium">
-          <CircleHelp className="h-4 w-4" /> Having issues?
-        </button>
+      <div className="shrink-0 rounded-t-[28px] bg-[#e9eef6] px-[18px] pb-6 pt-5 dark:bg-[#2b2c2e] safe-bottom">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" onClick={() => toast("Help is coming soon")} className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-input px-4 text-[14px] font-medium">
+            <CircleHelp className="h-4 w-4" /> Having issues?
+          </button>
+          <button type="button" onClick={shareReceipt} disabled={sharing} className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-input px-4 text-[14px] font-medium disabled:opacity-60">
+            {sharing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />} Share
+          </button>
+          <button type="button" onClick={() => toast("Split expense is coming soon")} className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-input px-4 text-[14px] font-medium">
+            <Users className="h-4 w-4" /> Split expense
+          </button>
+        </div>
       </div>
     </div>
   );

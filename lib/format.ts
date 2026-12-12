@@ -36,6 +36,26 @@ export function shortAccount(acc: string): string {
   return "•• " + acc.slice(-4);
 }
 
+/** Name of the UPI app behind a handle, from its suffix (e.g. "user@okicici" → "Google Pay"). */
+export function upiApp(upi?: string): string {
+  const h = upi?.split("@")[1]?.toLowerCase() ?? "";
+  if (/^ok|googlepay|gpay/.test(h)) return "Google Pay";
+  if (/^(pt|paytm)/.test(h)) return "Paytm";
+  if (/^(ybl|ibl|axl)$|phonepe/.test(h)) return "PhonePe";
+  if (/^(apl|yapl)$|amazon/.test(h)) return "Amazon Pay";
+  if (/^(fam|jupiteraxis|naviaxis|slc|superyes|cred|timecosmos|rmhdfc)/.test(h)) return "UPI";
+  return "UPI";
+}
+
+/** Mask a UPI handle keeping the suffix: "9876543210@okicici" → "••••hari@okicici". */
+export function maskUpi(upi?: string): string {
+  if (!upi) return "";
+  const [name, suffix] = upi.split("@");
+  if (!suffix) return upi;
+  const tail = name.slice(-4);
+  return `••••${tail}@${suffix}`;
+}
+
 export function formatPhone(p?: string): string {
   if (!p) return "";
   const d = p.replace(/\D/g, "").slice(-10);
