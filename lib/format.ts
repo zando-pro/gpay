@@ -47,7 +47,7 @@ export function upiApp(upi?: string): string {
   return "UPI";
 }
 
-/** Mask a UPI handle keeping the suffix: "9876543210@okicici" → "••••hari@okicici". */
+/** Mask a UPI handle keeping the suffix: "9876543210@okaxis" → "••••3210@okaxis". */
 export function maskUpi(upi?: string): string {
   if (!upi) return "";
   const [name, suffix] = upi.split("@");
