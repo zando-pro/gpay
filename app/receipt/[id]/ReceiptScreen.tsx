@@ -146,7 +146,7 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
                 Pay again
               </Link>
             )}
-            <p className="mt-5 flex items-center gap-1.5 text-[15px] font-medium">
+            <p className={`mt-5 flex items-center gap-1.5 text-[15px] ${success ? "font-medium" : "font-bold"}`}>
               {success ? <CheckCircle2 className="h-4 w-4 fill-success text-background" /> : <XCircle className="h-4 w-4 fill-destructive text-background" />}
               {success ? "Completed" : "Failed"}
             </p>
