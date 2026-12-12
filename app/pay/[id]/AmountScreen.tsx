@@ -51,6 +51,21 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
   const goBack = useGoBack(`/chat/${contactId}`);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Lift the Next button above the on-screen keyboard while the amount is typed.
+  const [keyboard, setKeyboard] = useState(0);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => setKeyboard(Math.max(0, window.innerHeight - vv.height - vv.offsetTop));
+    vv.addEventListener("resize", onResize);
+    vv.addEventListener("scroll", onResize);
+    onResize();
+    return () => {
+      vv.removeEventListener("resize", onResize);
+      vv.removeEventListener("scroll", onResize);
+    };
+  }, []);
+
   if (!contact) {
     return (
       <Screen title="Not found" closeIcon>
@@ -100,21 +115,6 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
 
   const account = accounts.find((a) => a.id === accountId) ?? accounts[0];
   const bank = account ? getBank(account.bankId) : undefined;
-
-  // Lift the Next button above the on-screen keyboard while the amount is typed.
-  const [keyboard, setKeyboard] = useState(0);
-  useEffect(() => {
-    const vv = window.visualViewport;
-    if (!vv) return;
-    const onResize = () => setKeyboard(Math.max(0, window.innerHeight - vv.height - vv.offsetTop));
-    vv.addEventListener("resize", onResize);
-    vv.addEventListener("scroll", onResize);
-    onResize();
-    return () => {
-      vv.removeEventListener("resize", onResize);
-      vv.removeEventListener("scroll", onResize);
-    };
-  }, []);
 
   return (
     <div className="relative flex h-full flex-col bg-background">
