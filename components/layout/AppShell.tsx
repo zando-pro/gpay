@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { Fingerprint } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated } from "@/store/useHydrated";
 import { LOGO_SPLASH_DATA_URI } from "@/components/brand/logo-data-uri";
@@ -9,49 +8,59 @@ import { isBiometricAvailable, verifyWithBiometric } from "@/lib/biometric";
 import { BRAND } from "@/lib/brand";
 import { ThemeSync } from "./ThemeSync";
 
-/** Opening flash: the Google Pay logo on the brand dark background (never white). */
+/** Opening flash / lock screen: just the GPay logo on the brand dark background (never white). */
 function Splash() {
   return (
     <div className="relative flex h-full flex-col items-center justify-center" style={{ background: "#131313" }}>
       {/* Inlined data URI so the logo paints instantly on the opening flash. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LOGO_SPLASH_DATA_URI} width={104} height={104} alt={`${BRAND.name} logo`} style={{ width: 104, height: 104 }} />
+      <img src={LOGO_SPLASH_DATA_URI} width={168} height={168} alt={`${BRAND.name} logo`} style={{ width: 168, height: 168 }} />
       <span className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white">{BRAND.name}</span>
       <span className="sr-only">Loading</span>
     </div>
   );
 }
 
-/** Fingerprint gate shown on every app open when the device supports biometrics. */
+/**
+ * Fingerprint gate on every app open. Shows only the GPay logo (no lock icon, no buttons);
+ * the phone's fingerprint prompt fires automatically as soon as the logo paints, and
+ * re-arms itself if the user dismisses it. Tapping the screen retries immediately.
+ */
 function LockScreen({ onUnlock }: { onUnlock: () => void }) {
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const inFlight = useRef(false);
 
-  const unlock = useCallback(async () => {
-    setBusy(true);
-    setFailed(false);
-    const r = await verifyWithBiometric();
-    setBusy(false);
-    if (r === "ok") onUnlock();
-    else setFailed(true);
+  useEffect(() => {
+    let active = true;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+
+    const prompt = async () => {
+      if (!active || inFlight.current) return;
+      inFlight.current = true;
+      const r = await verifyWithBiometric();
+      inFlight.current = false;
+      if (!active) return;
+      if (r === "ok") onUnlock();
+      else retry = setTimeout(prompt, 600); // dismissed / not recognised → ask again
+    };
+
+    prompt();
+    return () => {
+      active = false;
+      if (retry) clearTimeout(retry);
+    };
   }, [onUnlock]);
 
   return (
-    <div className="relative flex h-full flex-col items-center justify-center px-8" style={{ background: "#131313" }}>
+    <div
+      className="relative flex h-full flex-col items-center justify-center"
+      style={{ background: "#131313" }}
+      onClick={() => {
+        if (!inFlight.current) void verifyWithBiometric().then((r) => r === "ok" && onUnlock());
+      }}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LOGO_SPLASH_DATA_URI} width={84} height={84} alt={`${BRAND.name} logo`} style={{ width: 84, height: 84 }} />
-      <span className="mt-4 text-[26px] font-medium tracking-tight text-white">{BRAND.name}</span>
-      <p className="mt-2 text-center text-[14px] text-white/60">Unlock to continue</p>
-      <button
-        type="button"
-        onClick={unlock}
-        disabled={busy}
-        className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3 text-[15px] font-medium text-primary-foreground disabled:opacity-60"
-      >
-        <Fingerprint className="h-5 w-5" />
-        {busy ? "Verifying…" : "Unlock"}
-      </button>
-      {failed && <p className="mt-4 text-[13px] text-white/60">Couldn&apos;t verify. Tap Unlock to try again.</p>}
+      <img src={LOGO_SPLASH_DATA_URI} width={168} height={168} alt={`${BRAND.name} logo`} style={{ width: 168, height: 168 }} />
+      <span className="absolute bottom-16 text-[30px] font-medium tracking-tight text-white">{BRAND.name}</span>
     </div>
   );
 }
@@ -78,16 +87,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    isBiometricAvailable().then(async (ok) => {
+    isBiometricAvailable().then((ok) => {
       if (!active) return;
       setCanBio(ok);
-      if (!ok) {
-        setUnlocked(true); // no biometric hardware → nothing to gate on
-        return;
-      }
-      // Native Android can prompt without a tap; on the web the user taps Unlock.
-      const r = await verifyWithBiometric();
-      if (active && r === "ok") setUnlocked(true);
+      if (!ok) setUnlocked(true); // no biometric hardware → nothing to gate on
+      // Otherwise LockScreen renders and fires the fingerprint prompt itself.
     });
     return () => {
       active = false;
