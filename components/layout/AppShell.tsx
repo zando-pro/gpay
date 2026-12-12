@@ -133,6 +133,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // Re-lock whenever the app is reopened after being sent to the background,
+  // so a fingerprint is required every time the app is resumed.
+  useEffect(() => {
+    if (!canBio) return;
+    let wasHidden = false;
+    const onVisible = () => {
+      if (document.hidden) wasHidden = true;
+      else if (wasHidden) {
+        wasHidden = false;
+        setUnlocked(false);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [canBio]);
+
   const content = () => {
     if (!hydrated || canBio === null) return <Splash />;
     if (canBio && !unlocked) return <LockScreen onUnlock={() => setUnlocked(true)} />;
