@@ -216,10 +216,10 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
             </dl>
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-1.5 pb-2 opacity-80">
-            <span className="text-[10px] font-semibold tracking-[0.3em] text-white">POWERED BY</span>
+          <div className="mt-8 flex flex-col items-center gap-0.5 pb-2 opacity-80">
+            <span className="text-[6px] font-semibold tracking-[0.25em] text-white">POWERED BY</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/upi-white.png" alt="Powered by UPI" width={104} height={38} style={{ width: 104, height: "auto" }} />
+            <img src="/brand/upi-white.png" alt="Powered by UPI" width={60} height={22} style={{ width: 60, height: "auto" }} />
           </div>
 
         </div>
