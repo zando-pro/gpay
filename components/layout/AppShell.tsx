@@ -32,27 +32,17 @@ function AnimatedLogo({ size = 168 }: { size?: number }) {
   );
 }
 
-/** The GPay wordmark (under the logo) and the "Google" branding pinned to the bottom. */
+/** The "Google" branding pinned to the bottom of the opening flash. */
 function BrandMarks() {
   return (
-    <>
-      <motion.span
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.55, duration: 0.45, ease: "easeOut" }}
-        className="mt-5 text-[30px] font-medium tracking-tight text-white"
-      >
-        {BRAND.name}
-      </motion.span>
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.5 }}
-        className="absolute bottom-10 text-[17px] font-medium tracking-wide text-white/55"
-      >
-        Google
-      </motion.span>
-    </>
+    <motion.span
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.85, duration: 0.5 }}
+      className="absolute bottom-10 text-[26px] font-bold tracking-wide text-white/70"
+    >
+      Google
+    </motion.span>
   );
 }
 
