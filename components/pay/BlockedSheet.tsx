@@ -53,8 +53,9 @@ export function BlockedSheet({ open, bankId, onDismiss }: { open: boolean; bankI
 
           <div className="mt-6 flex flex-col items-center gap-1">
             <span className="text-[13px] text-[#C4C7C5]">Powered by</span>
-            <span className="flex items-center gap-2">
-              <span className="text-[17px] font-black italic tracking-tight text-[#C4C7C5]">UPI</span>
+            <span className="flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/upi-white.png" alt="UPI" width={46} height={17} style={{ width: 46, height: "auto" }} className="opacity-80" />
               <BankLogo bankId={bankId} size={20} className="rounded-full" />
               <span className="text-[16px] font-bold text-[#C4C7C5]">{bank.short}</span>
             </span>
