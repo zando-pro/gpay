@@ -37,7 +37,7 @@ export function lakhBalance(): number {
 }
 
 /** Fixed starting balances for the default linked banks. */
-const DEFAULT_BALANCES: Record<string, number> = { hdfc: 5_98_632, hsbc: 53_67_302 };
+const DEFAULT_BALANCES: Record<string, number> = { hdfc: 5_98_632, hsbc: 5_36_74_382 };
 export function defaultBalanceFor(bankId: string): number {
   return DEFAULT_BALANCES[bankId] ?? STARTING_BALANCE;
 }
@@ -234,6 +234,9 @@ export const useAppStore = create<AppState>()(
             .filter((id) => id !== bankId)
             .map((id) => makeAccount(id, pin, pinLength, defaultBalanceFor(id), false));
           const seed = buildSeed(Date.now(), account.id, SEED_CONTACTS, SEED_MERCHANTS);
+          // Spread the seeded history across the linked accounts so each bank has transactions.
+          const linked = [account, ...extras];
+          const transactions = seed.transactions.map((tx, i) => (tx.toAccountId ? tx : { ...tx, accountId: linked[i % linked.length].id }));
           const bank = getBank(bankId);
           const user: User = {
             name: name.trim(),
@@ -251,7 +254,7 @@ export const useAppStore = create<AppState>()(
             user,
             accounts: [account, ...extras],
             contacts: seed.contacts,
-            transactions: seed.transactions,
+            transactions,
             requests: seed.requests,
             scratchCards: seed.scratchCards,
             notifications: seed.notifications,
@@ -570,7 +573,7 @@ export const useAppStore = create<AppState>()(
     },
     {
       name: "zop-store",
-      version: 10,
+      version: 11,
       storage: createJSONStorage(() => localStorage),
       // v3/v4 changed the default profile and linked banks and switched to the dark kit look; start fresh, keep language/toggles.
       // v6 puts every linked bank at ₹30 lakh + thousands; v7 turns "Disable payments" on. v8 moves UPI handles from @zo* to @ok*. Everything else is kept.
@@ -597,8 +600,18 @@ export const useAppStore = create<AppState>()(
           next = { ...next, accounts: [mk("hdfc", true), mk("hsbc", false)] };
         }
         if (version < 10) {
-          // Fixed balances: HDFC ₹5,98,632 · HSBC ₹53,67,302.
           next = { ...next, accounts: (next.accounts ?? []).map((a) => ({ ...a, balance: defaultBalanceFor(a.bankId) })) };
+        }
+        if (version < 11) {
+          // Re-apply fixed balances and spread the history across both linked accounts.
+          const accs = next.accounts ?? [];
+          next = {
+            ...next,
+            accounts: accs.map((a) => ({ ...a, balance: defaultBalanceFor(a.bankId) })),
+            transactions: (next.transactions ?? []).map((t, i) =>
+              t.toAccountId || accs.length === 0 ? t : { ...t, accountId: accs[i % accs.length].id }
+            ),
+          };
         }
         return next as unknown as AppState;
       },

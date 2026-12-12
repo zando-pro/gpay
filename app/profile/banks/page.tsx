@@ -62,9 +62,8 @@ export default function BanksPage() {
         <ul>
           {accounts.map((a) => (
             <li key={a.id}>
-              <button
-                type="button"
-                onClick={() => setMenuFor(a.id)}
+              <Link
+                href={`/balance?account=${a.id}`}
                 className="flex min-h-[67px] w-full items-center gap-4 px-5 text-left hover:bg-muted"
               >
                 <BankLogo bankId={a.bankId} size={50} width={80} logoScale={0.98} className="rounded-[3px]" />
@@ -75,7 +74,7 @@ export default function BanksPage() {
                   {a.isPrimary && <span className="block text-[13px] text-muted-foreground">Primary account</span>}
                 </span>
                 {a.locked && <Lock className="h-5 w-5 text-destructive" />}
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
