@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { toBlob } from "html-to-image";
-import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, CircleHelp, Copy, Download, FileQuestion, Loader2, MoreVertical, Share2, Users, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, CircleHelp, Copy, FileQuestion, Loader2, MoreVertical, Share2, Users, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Screen, useGoBack } from "@/components/layout/Screen";
 import { BankLogo } from "@/components/common/BankLogo";
@@ -111,9 +111,6 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
           <ArrowLeft className="h-6 w-6" />
         </button>
         <span className="flex">
-          <button type="button" onClick={shareReceipt} disabled={sharing} className="tap inline-flex items-center justify-center rounded-full hover:bg-muted" aria-label="Download receipt">
-            {sharing ? <Loader2 className="h-6 w-6 animate-spin" /> : <Download className="h-6 w-6" />}
-          </button>
           {contact ? (
             <Link href={`/chat/${contact.id}`} className="tap inline-flex items-center justify-center rounded-full hover:bg-muted" aria-label="Open chat">
               <MoreVertical className="h-6 w-6" />
