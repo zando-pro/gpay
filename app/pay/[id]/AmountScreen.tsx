@@ -14,7 +14,7 @@ import { AccountPicker } from "@/components/pay/AccountPicker";
 import { PaymentFlow } from "@/components/pay/PaymentFlow";
 import { Button } from "@/components/ui/button";
 import { UPI_LIMIT, useAppStore, useContact, usePrimaryAccount, type PaymentIntent } from "@/store/useAppStore";
-import { formatINR, formatPhone, sanitizeAmountInput } from "@/lib/format";
+import { formatINR, sanitizeAmountInput } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -141,7 +141,6 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
           <ShieldCheck className="h-4 w-4 fill-success text-background" />
           Banking name: <span className="text-[17px]">{contact.name}</span>
         </p>
-        <p className="mt-2 text-[11px] tracking-wide text-muted-foreground">{contact.phone ? formatPhone(contact.phone) : contact.upiId}</p>
 
         <label
           htmlFor="amount"
