@@ -11,7 +11,7 @@ export const BRAND = {
   /** Prefix used for in-app transaction IDs */
   txnPrefix: "ZOP",
   rewardsName: "UPI Pay Rewards",
-  UPILabel: "UPI – no real money",
+  UPILabel: "UPI",
   primaryColor: "#1A73E8",
   successColor: "#1E8E3E",
   /** App background (dark theme is the default): installed-app splash and status bar. */

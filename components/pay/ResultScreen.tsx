@@ -82,7 +82,7 @@ export function ResultScreen({ txn, account, cardEarned, successTitle, onDone, o
   const success = txn.status === "success";
 
   const share = async () => {
-    const text = `${success ? "Paid" : "Payment failed:"} ${formatINR(txn.amount)} to ${txn.counterpartyName}\nUPI transaction ID: ${txn.upiRef}\n${formatDateTime(txn.createdAt)}\n(${BRAND.name} UPI – no real money)`;
+    const text = `${success ? "Paid" : "Payment failed:"} ${formatINR(txn.amount)} to ${txn.counterpartyName}\nUPI transaction ID: ${txn.upiRef}\n${formatDateTime(txn.createdAt)}\nvia ${BRAND.name}`;
     try {
       if (navigator.share) await navigator.share({ title: `${BRAND.name} payment`, text });
       else {

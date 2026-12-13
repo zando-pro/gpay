@@ -6,7 +6,7 @@ import { useAppStore } from "@/store/useAppStore";
 
 const en = {
   search: "Pay friends and businesses",
-  UPI: "UPI – no real money",
+  UPI: "UPI",
   scanQr: "Scan any QR code",
   payContacts: "Pay contacts",
   payPhone: "Pay phone number",
