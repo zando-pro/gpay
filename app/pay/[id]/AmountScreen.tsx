@@ -203,7 +203,7 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
       {sheet && account && bank && (
         <>
           <button type="button" className="absolute inset-0 z-10 cursor-default" aria-label="Close" onClick={() => setSheet(false)} />
-          <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pt-7 pb-[calc(2.25rem+env(safe-area-inset-bottom))] dark:bg-[#2b2c2e]" role="dialog" aria-label="Select payment method">
+          <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pt-7 pb-[calc(1.25rem+env(safe-area-inset-bottom))] dark:bg-[#2b2c2e]" role="dialog" aria-label="Select payment method">
             <p className="text-[14px] text-muted-foreground">Select payment method</p>
             <button type="button" onClick={() => setPicker(true)} className="mt-4 flex w-full items-center gap-4 py-2 text-left">
               <BankLogo bankId={account.bankId} size={44} width={64} logoScale={0.9} className="rounded-[4px]" />

@@ -65,7 +65,7 @@ export function ChatScreen({ contactId }: { contactId: string }) {
 
   return (
     <div className="flex h-full flex-col bg-background">
-      <header className="safe-top flex h-[72px] shrink-0 items-center gap-2 bg-nav px-1.5">
+      <header className="flex min-h-[72px] shrink-0 items-center gap-2 bg-nav px-1.5 pt-[calc(env(safe-area-inset-top)+0.5rem)]">
         <button type="button" onClick={goBack} className="tap inline-flex items-center justify-center rounded-full hover:bg-muted" aria-label="Back">
           <ArrowLeft className="h-6 w-6" />
         </button>
