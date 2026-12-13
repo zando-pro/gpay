@@ -12,7 +12,6 @@ import { useBiometricCheck } from "@/components/pay/useBiometricCheck";
 import { ProcessingScreen } from "@/components/pay/ProcessingScreen";
 import { defaultPinHint, useAppStore } from "@/store/useAppStore";
 import { getBank } from "@/data/banks";
-import { BRAND } from "@/lib/brand";
 import { formatAmount, formatINR, maskAccount } from "@/lib/format";
 import { cn, sleep } from "@/lib/utils";
 import { vibrate } from "@/lib/sound";
@@ -137,7 +136,6 @@ export default function BalancePage() {
               <BankLogo bankId={active.bankId} size={40} width={66} logoScale={0.9} className="rounded-[4px]" />
             </div>
           </div>
-          <p className="mx-5 mt-2 text-[11px] text-muted-foreground">{BRAND.UPILabel}</p>
 
           <div className="mt-6 flex items-center justify-between px-5">
             <h2 className="text-[22px] font-normal">Transaction history</h2>
