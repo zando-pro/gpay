@@ -91,11 +91,15 @@ function LockScreen({ onUnlock, native }: { onUnlock: () => void; native: boolea
     };
   }, [native, onUnlock]);
 
-  // Browser / iPhone: WebAuthn can't auto-fire without a tap, so unlock on tap.
-  const tapUnlock = () => {
+  // Browser / iPhone: Face ID / Touch ID (WebAuthn) can only start from a tap.
+  const tapUnlock = async () => {
     if (busy) return;
     setBusy(true);
-    setTimeout(onUnlock, 650);
+    const r = await verifyWithBiometric();
+    setBusy(false);
+    // ok = Face ID passed; unavailable = device has no Face ID → let them in anyway.
+    if (r === "ok" || r === "unavailable") onUnlock();
+    // cancelled = dismissed Face ID → stay locked, they can tap again.
   };
 
   return (
@@ -106,7 +110,7 @@ function LockScreen({ onUnlock, native }: { onUnlock: () => void; native: boolea
         if (native) {
           if (!inFlight.current) void verifyWithBiometric().then((r) => r === "ok" && onUnlock());
         } else {
-          tapUnlock();
+          void tapUnlock();
         }
       }}
     >
@@ -116,7 +120,7 @@ function LockScreen({ onUnlock, native }: { onUnlock: () => void; native: boolea
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            tapUnlock();
+            void tapUnlock();
           }}
           className="absolute bottom-28 inline-flex flex-col items-center gap-2.5 text-white/85"
           aria-label="Unlock"
