@@ -136,7 +136,7 @@ export function ChatScreen({ contactId }: { contactId: string }) {
           {t("pay")}
         </Link>
         <form
-          className="flex h-[38px] min-w-0 flex-1 items-center rounded-full bg-card pl-4 pr-1"
+          className="flex h-[46px] min-w-0 flex-1 items-center rounded-full bg-card pl-5 pr-1.5"
           onSubmit={(e) => {
             e.preventDefault();
             sendMessage();
