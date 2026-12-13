@@ -216,8 +216,8 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
               </span>
               <ChevronDown className="h-6 w-6" />
             </button>
-            <button type="button" onClick={pay} className="mt-5 flex h-[42px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-medium text-primary-foreground">
-              <Fingerprint className="h-[18px] w-[18px]" /> Pay {formatINR(value)}
+            <button type="button" onClick={pay} className="mt-5 flex h-[38px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-medium text-primary-foreground">
+              <Fingerprint className="h-[17px] w-[17px]" /> Pay {formatINR(value)}
             </button>
             <div className="mt-5 flex items-center justify-center gap-2 opacity-70">
               <ShieldCheck className="h-[15px] w-[15px]" />
