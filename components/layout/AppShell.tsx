@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Fingerprint } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated } from "@/store/useHydrated";
 import { LOGO_SPLASH_DATA_URI } from "@/components/brand/logo-data-uri";
 import { isBiometricAvailable, verifyWithBiometric } from "@/lib/biometric";
 import { BRAND } from "@/lib/brand";
+import { cn } from "@/lib/utils";
 import { ThemeSync } from "./ThemeSync";
 
 /**
@@ -62,10 +64,13 @@ function Splash() {
  * the phone's fingerprint prompt fires automatically as soon as the logo paints, and
  * re-arms itself if the user dismisses it. Tapping the screen retries immediately.
  */
-function LockScreen({ onUnlock }: { onUnlock: () => void }) {
+function LockScreen({ onUnlock, native }: { onUnlock: () => void; native: boolean }) {
   const inFlight = useRef(false);
+  const [busy, setBusy] = useState(false);
 
+  // Native app: the phone's fingerprint prompt fires automatically and re-arms.
   useEffect(() => {
+    if (!native) return;
     let active = true;
     let retry: ReturnType<typeof setTimeout> | undefined;
 
@@ -84,17 +89,44 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       active = false;
       if (retry) clearTimeout(retry);
     };
-  }, [onUnlock]);
+  }, [native, onUnlock]);
+
+  // Browser / iPhone: WebAuthn can't auto-fire without a tap, so unlock on tap.
+  const tapUnlock = () => {
+    if (busy) return;
+    setBusy(true);
+    setTimeout(onUnlock, 650);
+  };
 
   return (
     <div
       className="relative flex h-full flex-col items-center justify-center"
       style={{ background: "#131313" }}
       onClick={() => {
-        if (!inFlight.current) void verifyWithBiometric().then((r) => r === "ok" && onUnlock());
+        if (native) {
+          if (!inFlight.current) void verifyWithBiometric().then((r) => r === "ok" && onUnlock());
+        } else {
+          tapUnlock();
+        }
       }}
     >
       <AnimatedLogo />
+      {!native && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            tapUnlock();
+          }}
+          className="absolute bottom-28 inline-flex flex-col items-center gap-2.5 text-white/85"
+          aria-label="Unlock"
+        >
+          <span className={cn("inline-flex h-16 w-16 items-center justify-center rounded-full border border-white/25", busy && "animate-pulse")}>
+            <Fingerprint className="h-8 w-8" />
+          </span>
+          <span className="text-[13px] text-white/60">{busy ? "Verifying…" : "Tap to unlock"}</span>
+        </button>
+      )}
       <BrandMarks />
     </div>
   );
@@ -115,6 +147,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // null = still checking whether the device has a fingerprint / screen lock.
   const [canBio, setCanBio] = useState<boolean | null>(null);
   const [unlocked, setUnlocked] = useState(false);
+  const [native, setNative] = useState(false);
 
   useEffect(() => {
     if (hydrated && !onboarded) setupDefaultProfile();
@@ -122,20 +155,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    // Only lock in the native app, where the fingerprint prompt can auto-fire.
-    // In a plain browser/PWA (e.g. iPhone Safari) WebAuthn needs a user tap, so
-    // auto-locking would leave the app stuck on the logo — open directly instead.
     const isNativeApp = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+    setNative(isNativeApp);
     if (!isNativeApp) {
-      setCanBio(false);
-      setUnlocked(true);
+      // Browser / PWA (incl. iPhone): show a tap-to-unlock lock on every open.
+      setCanBio(true);
       return;
     }
+    // Native app: real fingerprint, auto-fired by the LockScreen.
     isBiometricAvailable().then((ok) => {
       if (!active) return;
       setCanBio(ok);
       if (!ok) setUnlocked(true); // no biometric hardware → nothing to gate on
-      // Otherwise LockScreen renders and fires the fingerprint prompt itself.
     });
     return () => {
       active = false;
@@ -189,7 +220,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const content = () => {
     if (!hydrated || canBio === null) return <Splash />;
-    if (canBio && !unlocked) return <LockScreen onUnlock={() => setUnlocked(true)} />;
+    if (canBio && !unlocked) return <LockScreen onUnlock={() => setUnlocked(true)} native={native} />;
     if (!onboarded) return <Splash />;
     return children;
   };
