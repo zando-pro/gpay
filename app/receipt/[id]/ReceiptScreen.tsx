@@ -109,7 +109,7 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
 
   return (
     <div className="flex h-full flex-col bg-background">
-      <header className="flex h-16 shrink-0 items-center justify-between px-1.5">
+      <header className="safe-top flex h-16 shrink-0 items-center justify-between px-1.5">
         <button type="button" onClick={goBack} className="tap inline-flex items-center justify-center rounded-full hover:bg-muted" aria-label="Back">
           <ArrowLeft className="h-6 w-6" />
         </button>

@@ -105,7 +105,7 @@ export function ResultScreen({ txn, account, cardEarned, successTitle, onDone, o
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background" role="dialog" aria-modal="true" aria-label={success ? "Payment successful" : "Payment failed"}>
-      <div className="flex justify-between p-1.5">
+      <div className="safe-top flex justify-between p-1.5">
         <button type="button" onClick={onDone} className="tap inline-flex items-center justify-center rounded-full hover:bg-muted" aria-label="Close">
           <X className="h-6 w-6" />
         </button>
