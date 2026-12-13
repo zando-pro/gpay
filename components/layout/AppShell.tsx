@@ -122,6 +122,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    // Only lock in the native app, where the fingerprint prompt can auto-fire.
+    // In a plain browser/PWA (e.g. iPhone Safari) WebAuthn needs a user tap, so
+    // auto-locking would leave the app stuck on the logo — open directly instead.
+    const isNativeApp = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+    if (!isNativeApp) {
+      setCanBio(false);
+      setUnlocked(true);
+      return;
+    }
     isBiometricAvailable().then((ok) => {
       if (!active) return;
       setCanBio(ok);
