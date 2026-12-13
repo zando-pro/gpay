@@ -162,8 +162,9 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
             value={display}
             onChange={(e) => setAmount(sanitizeAmountInput(e.target.value.replace(/,/g, "")))}
             placeholder="0"
-            style={{ width: `${Math.max(1, display.length || 1) * 0.6 + 0.2}em` }}
-            className="min-w-[0.8em] bg-transparent text-[1em] font-normal leading-none outline-none placeholder:text-muted-foreground"
+            // Width hugs the text (commas/dots are narrower) so the amount stays centred.
+            style={{ width: `${Math.max(0.6, [...(display || "0")].reduce((w, c) => w + (c === "," ? 0.32 : c === "." ? 0.3 : 0.62), 0.1))}em` }}
+            className="min-w-[0.6em] bg-transparent text-center text-[1em] font-normal leading-none outline-none placeholder:text-muted-foreground"
           />
         </label>
         {lockAmount && <p className="mt-1 text-[12px] text-muted-foreground">Amount set by the {requestId ? "request" : "QR code"}</p>}
