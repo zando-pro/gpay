@@ -124,7 +124,7 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
       </header>
 
       <main className="flex-1 overflow-y-auto">
-        <div ref={ref} className="bg-background px-[22px] pb-6">
+        <div ref={ref} className="bg-background px-[22px] pb-6 pt-4">
           <div className="flex flex-col items-center text-center">
             <TxnIcon txn={txn} contact={contact} size={52} />
             <p className="mt-3 text-[17px] font-medium tracking-wide">
