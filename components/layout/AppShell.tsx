@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Fingerprint } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated } from "@/store/useHydrated";
 import { LOGO_SPLASH_DATA_URI } from "@/components/brand/logo-data-uri";
 import { isBiometricAvailable, verifyWithBiometric } from "@/lib/biometric";
 import { BRAND } from "@/lib/brand";
-import { cn } from "@/lib/utils";
 import { ThemeSync } from "./ThemeSync";
 
 /**
@@ -115,22 +113,6 @@ function LockScreen({ onUnlock, native }: { onUnlock: () => void; native: boolea
       }}
     >
       <AnimatedLogo />
-      {!native && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            void tapUnlock();
-          }}
-          className="absolute bottom-28 inline-flex flex-col items-center gap-2.5 text-white/85"
-          aria-label="Unlock"
-        >
-          <span className={cn("inline-flex h-16 w-16 items-center justify-center rounded-full border border-white/25", busy && "animate-pulse")}>
-            <Fingerprint className="h-8 w-8" />
-          </span>
-          <span className="text-[13px] text-white/60">{busy ? "Verifying…" : "Tap to unlock"}</span>
-        </button>
-      )}
       <BrandMarks />
     </div>
   );
