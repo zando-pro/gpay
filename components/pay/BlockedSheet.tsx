@@ -28,7 +28,7 @@ export function BlockedSheet({ open, bankId, onDismiss }: { open: boolean; bankI
     <Dialog.Root open={open} onOpenChange={(o) => !o && onDismiss()}>
       <Dialog.Portal container={container}>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 rounded-t-[24px] bg-[#1F1F1F] px-5 pb-6 pt-6 text-[#E3E3E3] shadow-2xl focus:outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom data-[state=open]:duration-300">
+        <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 rounded-t-[24px] bg-[#1F1F1F] px-5 pt-6 pb-[calc(2.25rem+env(safe-area-inset-bottom))] text-[#E3E3E3] shadow-2xl focus:outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom data-[state=open]:duration-300">
           <div className="flex gap-4 rounded-[18px] bg-[#601410] px-5 py-5">
             <span
               aria-hidden
@@ -46,7 +46,7 @@ export function BlockedSheet({ open, bankId, onDismiss }: { open: boolean; bankI
           <button
             type="button"
             onClick={onDismiss}
-            className="mt-8 flex h-[52px] w-full items-center justify-center rounded-full bg-[#A8C7FA] text-[17px] font-medium text-[#062E6F] active:opacity-90"
+            className="mt-8 flex h-[42px] w-full items-center justify-center rounded-full bg-[#A8C7FA] text-[15px] font-medium text-[#062E6F] active:opacity-90"
           >
             Dismiss
           </button>
