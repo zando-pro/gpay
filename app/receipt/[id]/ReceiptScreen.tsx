@@ -104,7 +104,6 @@ export function ReceiptScreen({ txnId }: { txnId: string }) {
   if (bank && account && user) details.push([`${sent ? "From" : "To"}: ${user.name.toUpperCase()} (${bank.name})`, "", `${maskUpi(user.upiId)} on Google Pay`]);
   if (toAccount) details.push([`Transferred to: ${getBank(toAccount.bankId).name} ${maskAccount(toAccount.accountNumber)}`, ""]);
   details.push(["Google transaction ID", txn.id]);
-  if (txn.note) details.push(["Note", txn.note]);
   for (const [k, v] of Object.entries(txn.meta ?? {})) details.push([k, v]);
 
   return (
