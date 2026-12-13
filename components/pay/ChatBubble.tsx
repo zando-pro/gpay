@@ -13,7 +13,7 @@ export function TxnBubble({ txn }: { txn: Transaction }) {
   const first = txn.counterpartyName.split(" ")[0];
   return (
     <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
-      <Link href={`/receipt/${txn.id}`} className="w-[232px] rounded-2xl bg-[#e9eef6] px-4 pb-3.5 pt-4 transition-colors hover:brightness-110 dark:bg-[#303030]">
+      <Link href={`/receipt/${txn.id}`} className="w-[232px] rounded-3xl bg-[#e9eef6] px-4 pb-3.5 pt-4 transition-colors hover:brightness-110 dark:bg-[#303030]">
         <p className="text-[15px] font-medium tracking-wide">{txn.kind === "self" ? "Payment to own account" : mine ? `Payment to ${first}` : "Payment to you"}</p>
         <p className={cn("mt-2 text-[32px] leading-none", failed && "text-muted-foreground")}>{formatAmount(txn.amount)}</p>
         {txn.note && <p className="mt-2 text-[14px] text-muted-foreground">{txn.note}</p>}
@@ -51,7 +51,7 @@ export function RequestBubble({
     <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "w-[232px] rounded-2xl p-4",
+          "w-[232px] rounded-3xl p-4",
           req.status === "pending" ? "bg-primary-soft" : "bg-[#e9eef6] dark:bg-[#303030]"
         )}
       >

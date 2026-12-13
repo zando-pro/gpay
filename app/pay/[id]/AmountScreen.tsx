@@ -10,7 +10,6 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { Screen, useGoBack } from "@/components/layout/Screen";
 import { BankLogo } from "@/components/common/BankLogo";
 import { getBank } from "@/data/banks";
-import { AccountPicker } from "@/components/pay/AccountPicker";
 import { PaymentFlow } from "@/components/pay/PaymentFlow";
 import { Button } from "@/components/ui/button";
 import { UPI_LIMIT, useAppStore, useContact, usePrimaryAccount, type PaymentIntent } from "@/store/useAppStore";
@@ -46,7 +45,7 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
   const [accountId, setAccountId] = useState<string | undefined>(primary?.id);
   const [intent, setIntent] = useState<PaymentIntent | null>(null);
   const [sheet, setSheet] = useState(false);
-  const [picker, setPicker] = useState(false);
+  const [expand, setExpand] = useState(false);
   const accounts = useAppStore((s) => s.accounts);
   const goBack = useGoBack(`/chat/${contactId}`);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -205,7 +204,7 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
           <button type="button" className="absolute inset-0 z-10 cursor-default" aria-label="Close" onClick={() => setSheet(false)} />
           <div className="absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] bg-[#e9eef6] px-[22px] pt-7 pb-[calc(1.25rem+env(safe-area-inset-bottom))] dark:bg-[#2b2c2e]" role="dialog" aria-label="Select payment method">
             <p className="text-[14px] text-muted-foreground">Select payment method</p>
-            <button type="button" onClick={() => setPicker(true)} className="mt-4 flex w-full items-center gap-4 py-2 text-left">
+            <button type="button" onClick={() => accounts.length > 1 && setExpand((v) => !v)} className="mt-4 flex w-full items-center gap-4 py-2 text-left">
               <BankLogo bankId={account.bankId} size={44} width={64} logoScale={0.9} className="rounded-[4px]" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-medium tracking-wider">
@@ -213,8 +212,32 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
                 </span>
                 <span className="block text-[13px] text-muted-foreground">{account.type} account</span>
               </span>
-              <ChevronDown className="h-6 w-6" />
+              {accounts.length > 1 && <ChevronDown className={cn("h-6 w-6 transition-transform", expand && "rotate-180")} />}
             </button>
+            {expand && (
+              <ul className="mt-1 border-t border-black/10 pt-1 dark:border-white/10">
+                {accounts.filter((a) => a.id !== account.id).map((a) => (
+                  <li key={a.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountId(a.id);
+                        setExpand(false);
+                      }}
+                      className="flex w-full items-center gap-4 py-2.5 text-left"
+                    >
+                      <BankLogo bankId={a.bankId} size={44} width={64} logoScale={0.9} className="rounded-[4px]" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[16px] font-medium tracking-wider">
+                          {getBank(a.bankId).name} ••••{a.accountNumber.slice(-4)}
+                        </span>
+                        <span className="block text-[13px] text-muted-foreground">{a.type} account</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
             <button type="button" onClick={pay} className="mt-5 flex h-[38px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-medium text-primary-foreground">
               <Fingerprint className="h-[17px] w-[17px]" /> Pay {formatINR(value)}
             </button>
@@ -225,18 +248,6 @@ export function AmountScreen({ contactId, initialAmount, initialNote, requestId,
             </div>
           </div>
         </>
-      )}
-
-      {picker && (
-        <AccountPicker
-          value={account?.id}
-          onChange={(id) => {
-            setAccountId(id);
-            setPicker(false);
-          }}
-          forceOpen
-          onClose={() => setPicker(false)}
-        />
       )}
 
       {intent && (
