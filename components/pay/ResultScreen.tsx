@@ -9,6 +9,7 @@ import { UPIBadge } from "@/components/brand/UPIBadge";
 import { formatDateTime, formatINR } from "@/lib/format";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { useAllowScreenshot } from "@/lib/screenshot";
 
 interface ResultScreenProps {
   txn: Transaction;
@@ -76,6 +77,8 @@ function AnimatedTick({ success }: { success: boolean }) {
 
 /** Full-screen payment success / failure page with transaction details. */
 export function ResultScreen({ txn, account, cardEarned, successTitle, onDone, onRetry }: ResultScreenProps) {
+  // Allow screenshots on the payment-finished page (blocked elsewhere), like Google Pay.
+  useAllowScreenshot();
   const success = txn.status === "success";
 
   const share = async () => {

@@ -15,8 +15,11 @@ import { getBank } from "@/data/banks";
 import { formatAmount, formatDateTime, formatTime, maskAccount, maskUpi, upiApp } from "@/lib/format";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { useAllowScreenshot } from "@/lib/screenshot";
 
 export function ReceiptScreen({ txnId }: { txnId: string }) {
+  // Screenshots are allowed on the receipt (blocked elsewhere), like Google Pay.
+  useAllowScreenshot();
   const txn = useAppStore((s) => s.transactions.find((t) => t.id === txnId));
   const contact = useAppStore((s) => (txn?.contactId ? s.contacts.find((c) => c.id === txn.contactId) : undefined));
   const account = useAppStore((s) => (txn ? s.accounts.find((a) => a.id === txn.accountId) : undefined));
